@@ -79,6 +79,16 @@
           "type": "link"
         }
       ]
+    },
+    {
+      "title": "المثلثات المطابقة",
+      "lessons": [
+        {
+          "name": "تصنيف المثلثات",
+          "href": "triangles_classify.html",
+          "type": "link"
+        }
+      ]
     }
   ]
 }
