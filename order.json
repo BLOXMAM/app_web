@@ -48,6 +48,14 @@
     "searchNames": []
   },
   {
+    "file": "angles_triangles.html",
+    "title": "زوايا المثلثات",
+    "icon": "fa-solid fa-file",
+    "hidden": true,
+    "searchEnabled": true,
+    "searchNames": []
+  },
+  {
     "file": "cond.html",
     "title": "cond",
     "icon": "fa-solid fa-file",
