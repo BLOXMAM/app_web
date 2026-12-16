@@ -72,6 +72,14 @@
     "searchNames": []
   },
   {
+    "file": "congruent_triangles.html",
+    "title": "المثلثات المتطابقة",
+    "icon": "fa-solid fa-file",
+    "hidden": true,
+    "searchEnabled": true,
+    "searchNames": []
+  },
+  {
     "file": "contact.html",
     "title": "contact",
     "icon": "fa-solid fa-file",
