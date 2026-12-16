@@ -92,6 +92,11 @@
           "name": "زوايا المثلثات",
           "href": "angles_triangles.html",
           "type": "link"
+        },
+        {
+          "name": "المثلثات المتطابقة",
+          "href": "congruent_triangles.html",
+          "type": "link"
         }
       ]
     }
