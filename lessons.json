@@ -97,6 +97,11 @@
           "name": "المثلثات المتطابقة",
           "href": "congruent_triangles.html",
           "type": "link"
+        },
+        {
+          "name": "إثبات تطابق المثلثات SSS وSAS",
+          "href": "congruent_sss_sas.html",
+          "type": "link"
         }
       ]
     }
