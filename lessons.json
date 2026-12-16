@@ -87,6 +87,11 @@
           "name": "تصنيف المثلثات",
           "href": "triangles_classify.html",
           "type": "link"
+        },
+        {
+          "name": "زوايا المثلثات",
+          "href": "angles_triangles.html",
+          "type": "link"
         }
       ]
     }
