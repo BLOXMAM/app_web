@@ -64,6 +64,14 @@
     "searchNames": []
   },
   {
+    "file": "contact.html",
+    "title": "contact",
+    "icon": "fa-solid fa-file",
+    "hidden": true,
+    "searchEnabled": true,
+    "searchNames": []
+  },
+  {
     "file": "cowball.html",
     "title": "لعبة البقرة",
     "icon": "fa-solid fa-file",
@@ -170,6 +178,14 @@
   {
     "file": "snake3d.html",
     "title": "snake3d",
+    "icon": "fa-solid fa-file",
+    "hidden": true,
+    "searchEnabled": true,
+    "searchNames": []
+  },
+  {
+    "file": "triangles_classify.html",
+    "title": "تصنيف المثلثات",
     "icon": "fa-solid fa-file",
     "hidden": true,
     "searchEnabled": true,
