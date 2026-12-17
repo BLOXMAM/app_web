@@ -1,218 +1,206 @@
 {
   "Admingames.html": {
     "op": "sync",
-    "timestamp": 1790247190004
+    "timestamp": 1797535163906
   },
   "Games.html": {
     "op": "sync",
-    "timestamp": 1790247190004
+    "timestamp": 1797535163906
+  },
+  "a123test.html": {
+    "op": "sync",
+    "timestamp": 1797535163906
+  },
+  "algebraic_proof.html": {
+    "op": "sync",
+    "timestamp": 1797535163906
+  },
+  "angles_relationships.html": {
+    "op": "sync",
+    "timestamp": 1797535163906
+  },
+  "angles_triangles.html": {
+    "op": "sync",
+    "timestamp": 1797535163906
   },
   "apk_version.json": {
-    "op": "update",
-    "timestamp": 1793214857876
+    "op": "sync",
+    "timestamp": 1797535163906
   },
   "apkversion.json": {
     "op": "sync",
-    "timestamp": 1790247190004
+    "timestamp": 1797535163906
   },
   "app_linked_pages.json": {
     "op": "sync",
-    "timestamp": 1790247190004
+    "timestamp": 1797535163906
   },
   "app_logo.json": {
     "op": "sync",
-    "timestamp": 1790247190004
+    "timestamp": 1797535163906
   },
   "apppages.json": {
     "op": "sync",
-    "timestamp": 1790247190004
+    "timestamp": 1797535163906
+  },
+  "bisectors_triangle.html": {
+    "op": "sync",
+    "timestamp": 1797535163906
   },
   "checkser.json": {
     "op": "sync",
-    "timestamp": 1790247190004
+    "timestamp": 1797535163906
   },
   "cond.html": {
     "op": "sync",
-    "timestamp": 1790247190004
+    "timestamp": 1797535163906
   },
   "conditional.html": {
-    "op": "update",
-    "timestamp": 1792430273946
+    "op": "sync",
+    "timestamp": 1797535163906
+  },
+  "congruent_asa_aas.html": {
+    "op": "sync",
+    "timestamp": 1797535163906
+  },
+  "congruent_sss_sas.html": {
+    "op": "sync",
+    "timestamp": 1797535163906
+  },
+  "congruent_triangles.html": {
+    "op": "sync",
+    "timestamp": 1797535163906
+  },
+  "contact.html": {
+    "op": "sync",
+    "timestamp": 1797535163906
+  },
+  "coordinate_proof_triangles.html": {
+    "op": "sync",
+    "timestamp": 1797535163906
   },
   "cowball.html": {
     "op": "sync",
-    "timestamp": 1790247190004
+    "timestamp": 1797535163906
   },
   "deductive_reasoning.html": {
-    "op": "update",
-    "timestamp": 1792431409813
+    "op": "sync",
+    "timestamp": 1797535163906
   },
   "drajcmath.html": {
-    "op": "update",
-    "timestamp": 1792427086977
+    "op": "sync",
+    "timestamp": 1797535163906
+  },
+  "eq_of_line.html": {
+    "op": "sync",
+    "timestamp": 1797535163906
   },
   "home.html": {
-    "op": "update",
-    "timestamp": 1790939886611
+    "op": "sync",
+    "timestamp": 1797535163906
+  },
+  "indirect_proof.html": {
+    "op": "sync",
+    "timestamp": 1797535163906
+  },
+  "isosceles_equilateral.html": {
+    "op": "sync",
+    "timestamp": 1797535163906
   },
   "lessons.json": {
     "op": "sync",
-    "timestamp": 1790247190004
+    "timestamp": 1797535163906
+  },
+  "lines_transversal.html": {
+    "op": "sync",
+    "timestamp": 1797535163906
   },
   "logic.html": {
-    "op": "update",
-    "timestamp": 1792429477279
+    "op": "sync",
+    "timestamp": 1797535163906
+  },
+  "medians_altitudes.html": {
+    "op": "sync",
+    "timestamp": 1797535163906
   },
   "order.json": {
-    "op": "update",
-    "timestamp": 1797535092275
+    "op": "sync",
+    "timestamp": 1797535163906
+  },
+  "parallel_angles.html": {
+    "op": "sync",
+    "timestamp": 1797535163906
+  },
+  "perp_distance.html": {
+    "op": "sync",
+    "timestamp": 1797535163906
+  },
+  "postulates_proofs.html": {
+    "op": "sync",
+    "timestamp": 1797535163906
+  },
+  "proving_parallel.html": {
+    "op": "sync",
+    "timestamp": 1797535163906
   },
   "searchbyrostrick.html": {
     "op": "sync",
-    "timestamp": 1790247190004
+    "timestamp": 1797535163906
+  },
+  "segments_relationships.html": {
+    "op": "sync",
+    "timestamp": 1797535163906
+  },
+  "slope_of_line.html": {
+    "op": "sync",
+    "timestamp": 1797535163906
+  },
+  "sm-custom-styles.json": {
+    "op": "sync",
+    "timestamp": 1797535163906
   },
   "snake3d.html": {
     "op": "sync",
-    "timestamp": 1790247190004
+    "timestamp": 1797535163906
   },
   "splash.html": {
     "op": "sync",
-    "timestamp": 1790247190004
+    "timestamp": 1797535163906
   },
   "splash_config.json": {
     "op": "sync",
-    "timestamp": 1790247190004
+    "timestamp": 1797535163906
   },
   "sps-pages.json": {
     "op": "sync",
-    "timestamp": 1790247190004
+    "timestamp": 1797535163906
+  },
+  "triangle_inequalities.html": {
+    "op": "sync",
+    "timestamp": 1797535163906
+  },
+  "triangle_inequality.html": {
+    "op": "sync",
+    "timestamp": 1797535163906
+  },
+  "triangles_classify.html": {
+    "op": "sync",
+    "timestamp": 1797535163906
+  },
+  "two_triangles.html": {
+    "op": "sync",
+    "timestamp": 1797535163906
   },
   "var.json": {
     "op": "sync",
-    "timestamp": 1790247190004
+    "timestamp": 1797535163906
   },
   "version.txt": {
-    "op": "update",
-    "timestamp": 1797535093667
+    "op": "sync",
+    "timestamp": 1797535163906
   },
   "لوحة_التحكم.html": {
     "op": "sync",
-    "timestamp": 1790247190004
-  },
-  "postulates_proofs.html": {
-    "op": "update",
-    "timestamp": 1792433083012
-  },
-  "algebraic_proof.html": {
-    "op": "update",
-    "timestamp": 1792434082357
-  },
-  ".github/workflows/build-apk.yml": {
-    "op": "update",
-    "timestamp": 1793183309573
-  },
-  "rostrick-build/template.zip": {
-    "op": "update",
-    "timestamp": 1793204532594
-  },
-  "rostrick-build/config.json": {
-    "op": "update",
-    "timestamp": 1793214624805
-  },
-  "segments_relationships.html": {
-    "op": "add",
-    "timestamp": 1792436666799
-  },
-  "angles_relationships.html": {
-    "op": "add",
-    "timestamp": 1792437524137
-  },
-  "lines_transversal.html": {
-    "op": "update",
-    "timestamp": 1793170491840
-  },
-  "parallel_angles.html": {
-    "op": "add",
-    "timestamp": 1793170518663
-  },
-  "a123test.html": {
-    "op": "update",
-    "timestamp": 1793201725333
-  },
-  "proving_parallel.html": {
-    "op": "add",
-    "timestamp": 1793254893248
-  },
-  "slope_of_line.html": {
-    "op": "add",
-    "timestamp": 1793256395982
-  },
-  "eq_of_line.html": {
-    "op": "add",
-    "timestamp": 1793256904456
-  },
-  "perp_distance.html": {
-    "op": "add",
-    "timestamp": 1793263487214
-  },
-  "contact.html": {
-    "op": "add",
-    "timestamp": 1793286374236
-  },
-  "triangles_classify.html": {
-    "op": "add",
-    "timestamp": 1796149976926
-  },
-  "assestslinks/rt-links.json": {
-    "op": "update",
-    "timestamp": 1797534804571
-  },
-  "angles_triangles.html": {
-    "op": "add",
-    "timestamp": 1797394370945
-  },
-  "congruent_triangles.html": {
-    "op": "add",
-    "timestamp": 1797400536236
-  },
-  "congruent_sss_sas.html": {
-    "op": "add",
-    "timestamp": 1797403983586
-  },
-  "congruent_asa_aas.html": {
-    "op": "add",
-    "timestamp": 1797527849687
-  },
-  "isosceles_equilateral.html": {
-    "op": "add",
-    "timestamp": 1797528959724
-  },
-  "coordinate_proof_triangles.html": {
-    "op": "add",
-    "timestamp": 1797529664004
-  },
-  "bisectors_triangle.html": {
-    "op": "add",
-    "timestamp": 1797530570601
-  },
-  "medians_altitudes.html": {
-    "op": "add",
-    "timestamp": 1797531225579
-  },
-  "triangle_inequalities.html": {
-    "op": "add",
-    "timestamp": 1797532348411
-  },
-  "indirect_proof.html": {
-    "op": "add",
-    "timestamp": 1797532811547
-  },
-  "triangle_inequality.html": {
-    "op": "add",
-    "timestamp": 1797534096815
-  },
-  "two_triangles.html": {
-    "op": "add",
-    "timestamp": 1797534798904
+    "timestamp": 1797535163906
   }
 }
