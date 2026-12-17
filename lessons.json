@@ -102,6 +102,11 @@
           "name": "إثبات تطابق المثلثات SSS وSAS",
           "href": "congruent_sss_sas.html",
           "type": "link"
+        },
+        {
+          "name": "إثبات تطابق المثلثات ASA وAAS",
+          "href": "congruent_asa_aas.html",
+          "type": "link"
         }
       ]
     }
