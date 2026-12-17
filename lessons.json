@@ -112,8 +112,17 @@
           "name": "المثلثات المتطابقة الضلعين والمثلثات المتطابقة الأضلاع",
           "href": "isosceles_equilateral.html",
           "type": "link"
+        },
+        {
+          "name": "المثلثات والبرهان الإحداثي",
+          "href": "coordinate_proof_triangles.html",
+          "type": "link"
         }
       ]
+    },
+    {
+      "title": "العلاقات في مثلث",
+      "lessons": []
     }
   ]
 }
