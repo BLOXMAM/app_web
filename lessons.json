@@ -142,6 +142,11 @@
           "name": "البرهان غير المباشر",
           "href": "indirect_proof.html",
           "type": "link"
+        },
+        {
+          "name": "متباينة المثلث",
+          "href": "triangle_inequality.html",
+          "type": "link"
         }
       ]
     }
