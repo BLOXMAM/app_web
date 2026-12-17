@@ -178,5 +178,9 @@
   "congruent_sss_sas.html": {
     "op": "add",
     "timestamp": 1797403983586
+  },
+  "congruent_asa_aas.html": {
+    "op": "add",
+    "timestamp": 1797527849687
   }
 }
