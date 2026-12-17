@@ -1,0 +1,1717 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تحدي إثبات التطابق ASA وAAS</title>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #EEF2FF;
+      --card-bg: #FFFFFF;
+      --text: #1E1B4B;
+      --subtext: #64748B;
+      --w1: #F1F5F9;
+      --w2: #E2E8F0;
+      --primary: #4F46E5;
+      --primary-dark: #4338CA;
+      --success: #16A34A;
+      --danger: #DC2626;
+      --warn: #D97706;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Tajawal', sans-serif; }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .container {
+      background-color: var(--card-bg);
+      width: 100%;
+      max-width: 580px;
+      border-radius: 24px;
+      padding: 32px;
+      box-shadow: 0 20px 25px -5px rgba(30, 27, 75, 0.12);
+      border: 1px solid var(--w2);
+      position: relative;
+      overflow: hidden;
+    }
+
+    h1 { text-align: center; font-size: 1.7rem; margin-bottom: 8px; color: var(--text); padding: 0 34px; }
+    p.subtitle { text-align: center; color: var(--subtext); font-size: 0.92rem; margin-bottom: 24px; line-height: 1.6; }
+    .section-title { font-size: 1.02rem; font-weight: 700; margin-bottom: 12px; color: var(--text); }
+
+    
+    .info-btn {
+      position: absolute; top: 16px; left: 16px; z-index: 5;
+      width: 42px; height: 42px; border-radius: 50%;
+      border: 2px solid var(--primary); background: var(--card-bg); color: var(--primary);
+      font-size: 1.25rem; cursor: pointer; display: flex; align-items: center; justify-content: center;
+      transition: all .2s;
+    }
+    .info-btn:hover { background: var(--primary); color: #fff; transform: scale(1.06); }
+    .info-btn .i-glyph { font-family: Georgia, "Times New Roman", serif; font-style: italic; font-weight: 700; font-size: 1.4rem; line-height: 1; }
+
+    .mode-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 20px; }
+    .mode-btn {
+      background: var(--w1); border: 2px solid transparent; color: var(--text);
+      padding: 12px 8px; border-radius: 12px; cursor: pointer; font-weight: bold; transition: all 0.2s; font-size: 0.9rem;
+    }
+    .mode-btn small { display: block; font-weight: 500; font-size: .7rem; opacity: .75; margin-top: 2px; }
+    .mode-btn.active {
+      background: var(--primary); border-color: var(--primary-dark); color: #ffffff;
+      box-shadow: 0 0 12px rgba(79, 70, 229, 0.3);
+    }
+
+    .cats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 20px; }
+    .cat-btn {
+      background: var(--w1); border: 2px solid transparent; color: var(--text);
+      padding: 10px 6px; border-radius: 12px; cursor: pointer; font-weight: bold; transition: all 0.2s;
+      font-size: 0.82rem; line-height: 1.4;
+    }
+    .cat-btn.active { background: var(--primary); border-color: var(--primary-dark); color: #fff; box-shadow: 0 0 12px rgba(79, 70, 229, 0.3); }
+
+    .levels-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 20px; }
+    .level-card {
+      background: var(--w1); border: 2px solid transparent; padding: 14px; border-radius: 14px;
+      cursor: pointer; text-align: center; transition: all 0.2s; color: var(--text);
+    }
+    .level-card h4 { font-size: 1rem; margin-bottom: 4px; }
+    .level-card span { font-size: 0.75rem; color: var(--subtext); }
+    .level-card.active { background: var(--w2); border-color: var(--primary); }
+
+    .custom-options-box { background: var(--w1); border-radius: 14px; padding: 16px; margin-bottom: 28px; }
+    .custom-input {
+      width: 100%; padding: 12px; border-radius: 10px; border: 2px solid var(--w2);
+      background: var(--card-bg); color: var(--text); font-size: 1rem; font-weight: bold; text-align: center; margin-bottom: 16px;
+    }
+    .custom-input:focus { outline: none; border-color: var(--primary); }
+    input { -webkit-user-select: text !important; user-select: text !important; }
+
+    .toggle-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: var(--w1); border-radius: 12px; padding: 12px 14px; margin-bottom: 22px; font-size: .92rem; font-weight: 700;
+    }
+    .switch { position: relative; width: 46px; height: 26px; flex: none; }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .switch span { position: absolute; inset: 0; background: var(--w2); border-radius: 26px; cursor: pointer; transition: .2s; }
+    .switch span::before { content: ""; position: absolute; height: 20px; width: 20px; right: 3px; top: 3px; background: #fff; border-radius: 50%; transition: .2s; box-shadow: 0 1px 3px rgba(0,0,0,.3); }
+    .switch input:checked + span { background: var(--primary); }
+    .switch input:checked + span::before { transform: translateX(-20px); }
+
+    .btn-start {
+      width: 100%; background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: #fff;
+      border: none; padding: 16px; border-radius: 14px; font-size: 1.1rem; font-weight: bold; cursor: pointer;
+      transition: transform 0.1s, box-shadow 0.2s;
+    }
+    .btn-start:active { transform: scale(0.98); }
+    .btn-ghost {
+      width: 100%; background: var(--w1); color: var(--text); border: 2px solid var(--w2);
+      padding: 13px; border-radius: 14px; font-size: 1rem; font-weight: bold; cursor: pointer; margin-top: 10px;
+    }
+
+    .quiz-box { display: none; }
+    .header-stats {
+      display: flex; justify-content: space-between; align-items: center; margin: 44px 0 14px;
+      background: var(--w1); color: var(--text); padding: 12px 18px; border-radius: 12px; font-size: 0.9rem; gap: 8px;
+    }
+    .progress-dots { display: flex; gap: 4px; margin-bottom: 14px; flex-wrap: wrap; }
+    .dot { flex: 1; min-width: 6px; height: 6px; border-radius: 4px; background: var(--w2); }
+    .dot.cur { background: var(--primary); }
+    .dot.ok { background: var(--success); }
+    .dot.bad { background: var(--danger); }
+
+    .tag-row { display: flex; gap: 8px; align-items: center; justify-content: center; margin-bottom: 14px; flex-wrap: wrap; }
+    .cat-tag { font-size: 0.72rem; font-weight: bold; color: var(--primary-dark); background: var(--w2); padding: 4px 12px; border-radius: 20px; }
+    .diff-tag { font-size: 0.72rem; font-weight: bold; color: var(--subtext); background: var(--w1); padding: 4px 12px; border-radius: 20px; }
+
+    .timer-bar-container { width: 100%; height: 6px; background: var(--w1); border-radius: 10px; margin-bottom: 22px; overflow: hidden; }
+    .timer-bar { height: 100%; background: var(--primary); width: 100%; transition: width 0.1s linear; }
+
+    .question-card { text-align: center; margin-bottom: 20px; }
+    .question-text { font-size: 1.12rem; font-weight: 700; line-height: 1.9; color: var(--text); word-break: break-word; text-align: right; }
+    .seq-box {
+      font-size: 1.9rem; font-weight: 900; letter-spacing: 1px; color: var(--text);
+      background: var(--w1); border-radius: 16px; padding: 18px 12px; margin-top: 12px; line-height: 1.7; word-break: break-word;
+    }
+    .seq-box .q { color: var(--primary); }
+    .seq-box.words { font-size: 1.2rem; }
+    .examples-box {
+      margin-top: 12px; background: var(--w1); border-radius: 14px; padding: 12px 16px; text-align: right;
+      font-size: 1.05rem; font-weight: 700; line-height: 2;
+    }
+    .examples-box div { border-bottom: 1px dashed var(--w2); }
+    .examples-box div:last-child { border-bottom: none; }
+    .viz-box { margin-top: 12px; background: var(--w1); border-radius: 14px; padding: 10px; overflow-x: auto; }
+    .viz-box svg { width: 100%; height: auto; display: block; }
+    .viz-box table { width: 100%; border-collapse: collapse; font-size: .9rem; text-align: center; margin-bottom: 8px; }
+    .viz-box th, .viz-box td { padding: 6px 4px; border: 1px solid var(--w2); }
+    .viz-box th { background: var(--w2); }
+
+    .options-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .options-grid.text-options { grid-template-columns: 1fr; }
+    .option-btn {
+      background: var(--w1); border: 2px solid transparent; color: var(--text); padding: 16px;
+      font-size: 1.2rem; font-weight: bold; border-radius: 16px; cursor: pointer; transition: all 0.2s; word-break: break-word;
+    }
+    .option-btn.option-text { font-size: 0.97rem; font-weight: 500; text-align: right; padding: 14px 16px; line-height: 1.6; }
+    .option-btn:hover { background: var(--w2); }
+    .option-btn:disabled { cursor: default; }
+    .option-btn.correct { background-color: var(--w2) !important; border-color: var(--success) !important; color: var(--success) !important; }
+    .option-btn.wrong { background-color: var(--w2) !important; border-color: var(--danger) !important; color: var(--danger) !important; }
+    .option-btn.dim { opacity: .55; }
+
+    .tools-row { display: flex; gap: 10px; margin-top: 14px; }
+    .hint-btn {
+      flex: 1; background: var(--w1); color: var(--warn); border: 2px dashed var(--warn);
+      padding: 10px; border-radius: 12px; font-weight: 700; cursor: pointer; font-size: .92rem;
+    }
+    .hint-btn:disabled { opacity: .4; cursor: default; }
+    .hint-box {
+      margin-top: 12px; background: var(--w1); border-right: 4px solid var(--warn); border-radius: 10px;
+      padding: 10px 14px; font-size: .92rem; line-height: 1.8; display: none;
+    }
+    .feedback {
+      display: none; margin-top: 16px; border-radius: 14px; padding: 14px 16px; background: var(--w1);
+      border-right: 5px solid var(--success); font-size: .95rem; line-height: 1.9;
+    }
+    .feedback.bad { border-right-color: var(--danger); }
+    .feedback b.verdict { display: block; font-size: 1.05rem; margin-bottom: 4px; }
+    .feedback.ok b.verdict { color: var(--success); }
+    .feedback.bad b.verdict { color: var(--danger); }
+    .next-btn { display: none; margin-top: 12px; }
+
+    .toast {
+      position: fixed; bottom: -80px; left: 50%; transform: translateX(-50%); padding: 12px 28px; border-radius: 30px;
+      font-size: 1.05rem; font-weight: bold; color: #fff; box-shadow: 0 10px 25px rgba(0,0,0,0.2); z-index: 4000;
+      opacity: 0; transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55); pointer-events: none; max-width: 90%; text-align: center;
+    }
+    .toast.show { bottom: 30px; opacity: 1; }
+    .toast.toast-success { background: var(--success); }
+    .toast.toast-error { background: var(--danger); }
+
+    .result-box { display: none; text-align: center; }
+    .result-box h2 { margin-top: 36px; }
+    .result-score { font-size: 3.5rem; font-weight: 900; color: var(--primary); margin: 10px 0; }
+    .badge { display: inline-block; padding: 8px 18px; border-radius: 20px; font-weight: bold; margin-bottom: 14px; background: var(--w1); color: var(--success); }
+    .stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 8px 0 18px; }
+    .stat { background: var(--w1); border-radius: 12px; padding: 10px 4px; }
+    .stat b { display: block; font-size: 1.3rem; }
+    .stat span { font-size: .72rem; color: var(--subtext); }
+    .cat-bars { text-align: right; margin-bottom: 18px; }
+    .cat-bar-row { display: flex; align-items: center; gap: 8px; font-size: .82rem; margin-bottom: 6px; }
+    .cat-bar-row .nm { width: 130px; flex: none; font-weight: 700; }
+    .cat-bar-row .bar { flex: 1; height: 10px; border-radius: 6px; background: var(--w2); overflow: hidden; }
+    .cat-bar-row .bar i { display: block; height: 100%; background: var(--success); }
+    .cat-bar-row .pc { width: 52px; text-align: left; color: var(--subtext); }
+    .review { text-align: right; margin-bottom: 18px; }
+    .review h3 { font-size: 1rem; margin-bottom: 10px; }
+    .rev-item { background: var(--w1); border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; font-size: .88rem; line-height: 1.8; border-right: 4px solid var(--danger); }
+    .rev-item .rq { font-weight: 700; margin-bottom: 4px; }
+    .rev-item .yours { color: var(--danger); }
+    .rev-item .right { color: var(--success); }
+
+    
+    .sheet-overlay {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, .55); z-index: 3000; display: none;
+      align-items: flex-end; justify-content: center;
+    }
+    .sheet-overlay.open { display: flex; }
+    .sheet {
+      background: var(--card-bg); color: var(--text); width: 100%; max-width: 640px; max-height: 88vh;
+      border-radius: 24px 24px 0 0; display: flex; flex-direction: column; overflow: hidden;
+      animation: sheetUp .28s ease; border: 1px solid var(--w2);
+    }
+    @keyframes sheetUp { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+    .sheet-head { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px 8px; }
+    .sheet-head h3 { font-size: 1.1rem; }
+    .sheet-close { width: 36px; height: 36px; border-radius: 50%; border: none; background: var(--w1); color: var(--text); font-size: 1.1rem; cursor: pointer; }
+    .sheet-tabs { display: flex; flex-wrap: wrap; gap: 6px; padding: 6px 16px 10px; }
+    .sheet-tab {
+      background: var(--w1); color: var(--text); border: 2px solid transparent; border-radius: 20px;
+      padding: 6px 12px; font-size: .85rem; font-weight: 700; cursor: pointer;
+    }
+    .sheet-tab.active { background: var(--primary); color: #fff; }
+    .sheet-body { padding: 4px 20px 24px; overflow-y: auto; line-height: 1.95; font-size: .95rem; }
+    .sheet-body h4 { margin: 14px 0 6px; font-size: 1rem; color: var(--primary); }
+    .sheet-body p { margin-bottom: 8px; }
+    .sheet-body ul, .sheet-body ol { padding-right: 22px; margin-bottom: 8px; }
+    .def-card, .idea-card, .ex-card {
+      background: var(--w1); border-radius: 14px; padding: 12px 14px; margin: 10px 0; border-right: 5px solid var(--primary);
+    }
+    .def-card .term { font-weight: 900; color: var(--primary); font-size: 1.02rem; }
+    .def-card .en { font-size: .75rem; color: var(--subtext); margin-right: 6px; direction: ltr; display: inline-block; }
+    .idea-card { border-right-color: var(--warn); }
+    .idea-card b { color: var(--warn); }
+    .ex-card { border-right-color: var(--success); }
+    .ex-card .ex-t { font-weight: 800; margin-bottom: 4px; }
+    .steps { counter-reset: s; list-style: none; padding: 0 !important; }
+    .steps li { counter-increment: s; position: relative; padding: 8px 46px 8px 8px; background: var(--w1); border-radius: 12px; margin-bottom: 8px; }
+    .steps li::before {
+      content: counter(s, arabic-indic); position: absolute; right: 8px; top: 8px; width: 28px; height: 28px; border-radius: 50%;
+      background: var(--primary); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800;
+    }
+    .note { font-size: .82rem; color: var(--subtext); }
+
+    @media (max-width: 480px) {
+      .container { padding: 22px 16px; }
+      .seq-box { font-size: 1.45rem; }
+      .cats-grid { grid-template-columns: repeat(2, 1fr); }
+      h1 { font-size: 1.4rem; }
+    }
+
+    
+    .tt { width: auto !important; margin: 0 auto 8px; direction: ltr; }
+    .tt th, .tt td { min-width: 52px; font-weight: 800; font-size: 1rem; }
+    .tt td.t { color: var(--success); }
+    .tt td.f { color: var(--danger); }
+    .tt td.qm { background: var(--w2); color: var(--primary); }
+    .tt th { font-family: Georgia, serif; font-style: italic; }
+    .pq-list { text-align: right; line-height: 2; font-weight: 700; font-size: 1.02rem; }
+    .pq-list b { color: var(--primary); font-family: Georgia, serif; font-style: italic; margin-left: 4px; }
+    .tt-mini { display: inline-table; margin: 6px 10px; }
+    .tt { border-collapse: collapse; text-align: center; }
+    .tt th, .tt td { border: 1px solid var(--w2); padding: 6px 8px; }
+    .tt th { background: var(--w2); }
+    .mode-btn.wide { grid-column: span 2; }
+    .venn-note { font-size: .8rem; color: var(--subtext); text-align: center; margin-top: 6px; }
+    .tt.sm th, .tt.sm td { min-width: 34px; padding: 5px 3px; font-size: .82rem; }
+
+    
+    .fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; margin: 0 2px; font-size: .92em; line-height: 1.2; }
+    .fr > span:first-child { border-bottom: 1.5px solid currentColor; padding: 0 3px 1px; }
+    .fr > span:last-child { padding: 1px 3px 0; }
+    table.pf { width: 100%; border-collapse: collapse; font-size: .88rem; margin: 4px 0; }
+    table.pf th { background: var(--w2); padding: 6px 4px; font-weight: 800; border: 1px solid var(--w2); }
+    table.pf td { border: 1px solid var(--w2); padding: 6px 6px; vertical-align: middle; }
+    table.pf td.n { width: 26px; text-align: center; color: var(--subtext); font-weight: 800; padding: 6px 2px; }
+    table.pf td.s { text-align: center; font-weight: 700; direction: ltr; }
+    table.pf td.s.ar { direction: rtl; }
+    table.pf td.j { text-align: right; }
+    table.pf .blank { display: inline-block; min-width: 40px; text-align: center; background: var(--w2); color: var(--primary); font-weight: 900; border-radius: 8px; padding: 2px 10px; }
+    table.pf.sm td, table.pf.sm th { padding: 4px 4px; font-size: .82rem; }
+    .given-box { margin-top: 10px; background: var(--w1); border-radius: 12px; padding: 8px 12px; font-weight: 700; line-height: 2; text-align: right; font-size: .98rem; }
+    .stmt-list { margin-top: 10px; background: var(--w1); border-radius: 12px; padding: 8px 12px; text-align: right; font-weight: 700; line-height: 2.1; }
+    table.pt td { font-size: .86rem; }
+    table.pt td:first-child { font-weight: 800; white-space: nowrap; }
+    table.pt td.eq { direction: rtl; text-align: right; font-weight: 600; }
+  </style>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Reem+Kufi+Fun:wght@400;700&display=swap">
+
+<style id="admin-styles">
+        :root {
+            --header-bg-light: #ffffff;
+            --header-text-light: #333333;
+            --header-bg: var(--header-bg-light);
+            --header-text: var(--header-text-light);
+            --drawer-bg-light: #ffffff;
+            --drawer-text-light: #333333;
+            --drawer-bg: var(--drawer-bg-light);
+            --drawer-text: var(--drawer-text-light);
+        --primary: #4f46e5;
+        --primary-dark: #6366f1;
+        --success: #10b981;
+        --danger: #ef4444;
+        --bg: #f8fafc;
+        --card-bg: #ffffff;
+        --text: #0f172a;
+        --subtext: #64748b;
+        --w1: #f8fafc;
+        --w2: #e2e8f0;
+        }
+        [data-user-theme="dark"] {
+            --header-bg-dark: #1e1e1e;
+            --header-text-dark: #e0e0e0;
+            --header-bg: var(--header-bg-dark);
+            --header-text: var(--header-text-dark);
+            --drawer-bg-dark: #1e1e1e;
+            --drawer-text-dark: #e0e0e0;
+            --drawer-bg: var(--drawer-bg-dark);
+            --drawer-text: var(--drawer-text-dark);
+        --primary: #4f46e5;
+        --primary-dark: #4338ca;
+        --success: #10b981;
+        --danger: #ef4444;
+        --bg: #0f172a;
+        --card-bg: #1e293b;
+        --text: #f8fafc;
+        --subtext: #94a3b8;
+        --w1: #334155;
+        --w2: #1e293b;
+        }
+        html {
+            width: 100% !important;
+            height: 100% !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            overflow-x: hidden !important;
+        }
+        * {
+            box-sizing: border-box !important;
+            -webkit-user-select: none !important;
+            -moz-user-select: none !important;
+            -ms-user-select: none !important;
+            user-select: none !important;
+            -webkit-touch-callout: none !important;
+            -webkit-tap-highlight-color: rgba(0,0,0,0) !important;
+        }
+        body {
+            margin: 0 !important;
+            padding: 0 !important;
+            padding-top: 56px !important;
+            width: 100% !important;
+            min-width: 100% !important;
+            max-width: 100% !important;
+            min-height: 100vh !important;
+            overflow-x: hidden !important;
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: stretch !important;
+        }
+        header { position: fixed; top: 0; left: 0; z-index: 1000; background: var(--header-bg); height: 56px !important; line-height: 56px !important; padding: 0 15px !important; color: var(--header-text); display: flex; align-items: center; justify-content: space-between; width: 100% !important; max-width: 100% !important; min-width: 100% !important; box-sizing: border-box; direction: rtl; gap: 15px; overflow: hidden !important; transition: background-color 0.3s, color 0.3s; }
+        .header-brand { display: flex; align-items: center; gap: 15px; width: auto; text-align: right; }
+        
+        .menu-btn-container {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 24px;
+            height: 18px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+            box-sizing: border-box;
+            transition: transform 0.15s ease;
+            margin-top: auto;
+            margin-bottom: auto;
+        }
+        .menu-btn-container:active {
+            transform: scale(0.85);
+        }
+        .menu-bar-line {
+            width: 100%;
+            height: 3px;
+            background-color: var(--header-text);
+            border-radius: 2px;
+            transition: all 0.3s cubic-bezier(0.4, 0.0, 0.2, 1);
+            transform-origin: right center;
+        }
+        .menu-btn-container.active-icon .menu-bar-line:nth-child(1) {
+            transform: rotate(-45deg);
+        }
+        .menu-btn-container.active-icon .menu-bar-line:nth-child(2) {
+            opacity: 0;
+            transform: scaleX(0);
+        }
+        .menu-btn-container.active-icon .menu-bar-line:nth-child(3) {
+            transform: rotate(45deg);
+        }
+        
+        .drawer-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1001; display: none; }
+        .drawer { position: fixed; top: 0; width: 280px; height: 100%; background: var(--drawer-bg); color: var(--drawer-text); z-index: 1002; transition: all 0.3s cubic-bezier(0.4, 0.0, 0.2, 1); display: flex; flex-direction: column; right: -280px; }
+        .drawer.open { right: 0; }
+        .drawer-header { background: var(--drawer-bg); color: var(--drawer-text); height: 56px !important; line-height: 56px !important; padding: 0 15px !important; font-weight: bold; text-align: right; box-sizing: border-box; overflow: hidden !important; border-bottom: 1px solid rgba(0,0,0,0.1); }
+        .drawer-menu-container { flex: 1; overflow-y: auto; scroll-behavior: smooth; -webkit-overflow-scrolling: touch; }
+        .drawer-menu-container::-webkit-scrollbar { display: none; }
+        .drawer-menu { list-style: none; padding: 10px 0; margin: 0; direction: rtl; }
+        .drawer-item { padding: 15px 20px; border-bottom: 1px solid rgba(0,0,0,0.05); cursor: pointer; display: flex; justify-content: space-between; align-items: center; color: var(--drawer-text); transition: all 0.2s ease; outline: none; -webkit-tap-highlight-color: transparent; }
+        .drawer-item:hover { background-color: rgba(0,0,0,0.05); transform: translateX(-4px); }
+        .drawer-item:active { background-color: rgba(0,0,0,0.1) !important; transform: scale(0.98) !important; transition: transform 0.05s ease; }
+        .drawer-loader { border: 3px solid #f3f3f3; border-top: 3px solid var(--drawer-text); border-radius: 50%; width: 24px; height: 24px; animation: spin 1s linear infinite; margin: 20px auto; }
+.dl123 {
+    background: transparent; border: none; color: var(--header-text); cursor: pointer;
+    font-size: 1.2rem; width: 38px; height: 38px; border-radius: 8px; display: inline-flex;
+    align-items: center; justify-content: center; transition: background-color 0.2s, transform 0.1s;
+    border: 1px solid rgba(255, 255, 255, 0.15); appearance: none; box-sizing: border-box;
+}
+.dl123:hover { background-color: rgba(0,0,0,0.08); }
+.dl123:active { transform: scale(0.9); }
+        .sm-search-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 2000; display: none; align-items: flex-start; justify-content: center; padding: 10vh 16px 16px; box-sizing: border-box; }
+        .sm-search-overlay.open { display: flex; }
+        .sm-search-panel { width: 100%; max-width: 520px; background: var(--drawer-bg, #fff); color: var(--drawer-text, #333); border-radius: 14px; box-shadow: 0 10px 40px rgba(0,0,0,0.3); overflow: hidden; max-height: 70vh; display: flex; flex-direction: column; }
+        .sm-search-bar { display: flex; align-items: center; gap: 10px; padding: 14px 16px; border-bottom: 1px solid rgba(0,0,0,0.08); }
+        .sm-search-bar i.fa-magnifying-glass { color: #3498db; font-size: 1.1rem; }
+        .sm-search-bar input { flex: 1; border: none; outline: none; background: transparent; font-size: 1rem; color: inherit; }
+        .sm-search-close { background: transparent; border: none; color: inherit; font-size: 1rem; cursor: pointer; opacity: 0.7; padding: 4px; }
+        .sm-search-close:hover { opacity: 1; }
+        .sm-search-results { list-style: none; margin: 0; padding: 6px 0; overflow-y: auto; }
+        .sm-search-result-item { display: flex; align-items: center; gap: 12px; padding: 12px 16px; cursor: pointer; transition: background-color 0.15s; }
+        .sm-search-result-item:hover, .sm-search-result-item:active { background-color: rgba(0,0,0,0.06); }
+        .sm-search-result-item i { color: #3498db; width: 20px; text-align: center; }
+        .sm-search-empty { padding: 22px 16px; text-align: center; color: var(--text-muted, #888); font-size: 0.9rem; }
+        .bottom-navbar { display: none; }
+        .bottom-navbar-list { list-style: none; margin: 0; padding: 0; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+
+
+
+
+
+</head>
+<body>
+
+
+<header>
+    <div style="display: flex; align-items: center; gap: 15px;">
+        <button class="menu-btn-container" id="menuBtnToggle" onclick="toggleDrawer()">
+            <div class="menu-bar-line"></div>
+            <div class="menu-bar-line"></div>
+            <div class="menu-bar-line"></div>
+        </button>
+        <span id="pageMainHeader" style="font-weight:bold; font-size: 1.1rem; display: inline-block; vertical-align: middle;">congruent_asa_aas</span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 8px;">
+    <div class="dl123" id="userThemeToggleBtn" onclick="toggleUserTheme()"><i class="fa-solid fa-moon"></i></div>
+    </div>
+</header>
+<div class="drawer-overlay" id="drawerOverlay" onclick="toggleDrawer()"></div>
+<nav class="drawer" id="drawer">
+    <div class="drawer-header" id="drawerSideHeader">congruent_asa_aas</div>
+    <div id="drawerLoader" class="drawer-loader"></div>
+    <div class="drawer-menu-container">
+        <ul class="drawer-menu" id="drawerDynamicMenu"></ul>
+    </div>
+</nav>
+<nav class="bottom-navbar" id="bottomNavbar">
+    <ul class="bottom-navbar-list" id="bottomNavbarList"></ul>
+</nav>
+<div class="sm-search-overlay" id="smSearchOverlay" onclick="if(event.target===this) smCloseSearchPanel();">
+    <div class="sm-search-panel">
+        <div class="sm-search-bar">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="smSearchInput" placeholder="ابحث عن صفحة..." oninput="smPerformSearch(this.value)" autocomplete="off">
+            <button type="button" class="sm-search-close" onclick="smCloseSearchPanel()"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <ul class="sm-search-results" id="smSearchResults"></ul>
+    </div>
+</div>
+
+
+
+<div class="container">
+  <button class="info-btn" id="info-btn" onclick="openInfo()" aria-label="ملخص الدرس"><span class="i-glyph">i</span></button>
+
+  
+  <div id="setup-box">
+    <h1>تحدي إثبات التطابق ASA وAAS 🔷</h1>
+    <p class="subtitle">الدرس ٣-٥ • إثبات تطابق المثلثات ASA وAAS<br>اضغط على أيقونة (i) لمراجعة المسلمة والنظرية والضلع المحصور وأمثلة الكتاب قبل البدء أو أثناء الاختبار.</p>
+
+    <div class="section-title">1. اختر نمط التحدي:</div>
+    <div class="mode-grid" id="mode-grid">
+      <button class="mode-btn active" data-mode="post" onclick="setMode('post', this)">اختر المسلمة 🎯<small>ASA أم AAS</small></button>
+      <button class="mode-btn" data-mode="incl" onclick="setMode('incl', this)">الضلع المحصور 📐<small>بين أي زاويتين</small></button>
+      <button class="mode-btn" data-mode="alg" onclick="setMode('alg', this)">قيم مجهولة 🧮<small>x و y</small></button>
+      <button class="mode-btn" data-mode="proof" onclick="setMode('proof', this)">البراهين 📜<small>عبارات ومبرّرات</small></button>
+      <button class="mode-btn" data-mode="apply" onclick="setMode('apply', this)">تطبيقات حياتية 🌉<small>عرض النهر والجسر</small></button>
+      <button class="mode-btn" data-mode="reason" onclick="setMode('reason', this)">دائمًا • أحيانًا • أبدًا 🧠<small>تبرير الجمل</small></button>
+      <button class="mode-btn" data-mode="error" onclick="setMode('error', this)">اكتشف الخطأ 🔍<small>فهم أو حل خاطئ</small></button>
+      <button class="mode-btn" data-mode="concepts" onclick="setMode('concepts', this)">مفاهيم ومفردات 💡<small>تعاريف وإنشاءات</small></button>
+      <button class="mode-btn wide" data-mode="mixed" onclick="setMode('mixed', this)">منوع شامل 🧩<small>اختر الأقسام</small></button>
+    </div>
+
+    <div id="cats-wrapper" style="display: none;">
+      <div class="section-title">1.أ: اختر الأقسام المضمنة في التحدي:</div>
+      <div class="cats-grid" id="cats-container"></div>
+    </div>
+
+    <div class="section-title">2. حدد مستواك الحالي:</div>
+    <div class="levels-grid">
+      <div class="level-card active" onclick="selectLevel('weak', this)">
+        <h4>سهل جدًا</h4>
+        <span>5 أسئلة • وقت مفتوح</span>
+      </div>
+      <div class="level-card" onclick="selectLevel('good', this)">
+        <h4>سهل</h4>
+        <span>10 أسئلة • 25 ثانية/سؤال</span>
+      </div>
+      <div class="level-card" onclick="selectLevel('very_good', this)">
+        <h4>متوسط</h4>
+        <span>15 سؤال • 20 ثانية/سؤال</span>
+      </div>
+      <div class="level-card" onclick="selectLevel('excellent', this)">
+        <h4>صعب</h4>
+        <span>20 سؤال • 15 ثانية/سؤال</span>
+      </div>
+      <div class="level-card" style="grid-column: span 2;" onclick="selectLevel('custom', this)">
+        <h4>مخصص ⚙️</h4>
+        <span>اختر عدد الأسئلة والوقت بنفسك</span>
+      </div>
+    </div>
+
+    <div id="custom-options" class="custom-options-box" style="display: none;">
+      <div class="section-title">عدد الأسئلة:</div>
+      <input type="number" id="custom-count" class="custom-input" min="1" max="60" value="10">
+
+      <div class="section-title">هل يوجد وقت محدد لكل سؤال؟</div>
+      <div class="mode-grid" style="margin-bottom: 16px;">
+        <button type="button" class="mode-btn active" id="custom-time-no" onclick="setCustomTimeMode(false)">بدون وقت</button>
+        <button type="button" class="mode-btn" id="custom-time-yes" onclick="setCustomTimeMode(true)">بوقت محدد</button>
+      </div>
+
+      <div id="custom-time-input-wrapper" style="display: none;">
+        <div class="section-title">الوقت بالثواني لكل سؤال:</div>
+        <input type="number" id="custom-time-seconds" class="custom-input" min="1" max="120" value="20" style="margin-bottom: 0;">
+      </div>
+    </div>
+
+    <label class="toggle-row">
+      <span>💡 السماح بالتلميحات أثناء الحل</span>
+      <span class="switch"><input type="checkbox" id="hints-on" checked><span></span></span>
+    </label>
+
+    <button class="btn-start" onclick="startQuiz()">ابدأ الاختبار الآن 🚀</button>
+  </div>
+
+  
+  <div id="quiz-box" class="quiz-box">
+    <div class="header-stats">
+      <span>السؤال: <strong id="current-q">1</strong> من <strong id="total-q">10</strong></span>
+      <span>الصحيحة: <strong id="score-text">0</strong></span>
+    </div>
+    <div class="progress-dots" id="progress-dots"></div>
+
+    <div class="timer-bar-container" id="timer-container">
+      <div class="timer-bar" id="timer-bar"></div>
+    </div>
+
+    <div class="question-card">
+      <div class="tag-row"><span id="cat-tag" class="cat-tag"></span><span id="diff-tag" class="diff-tag"></span></div>
+      <div class="question-text" id="question-text"></div>
+      <div id="question-extra"></div>
+    </div>
+
+    <div class="options-grid" id="options-container"></div>
+
+    <div class="tools-row"><button class="hint-btn" id="hint-btn" onclick="showHint()">💡 أحتاج تلميحًا</button></div>
+    <div class="hint-box" id="hint-box"></div>
+    <div class="feedback" id="feedback"></div>
+    <button class="btn-start next-btn" id="next-btn" onclick="nextQuestion()">السؤال التالي ⬅</button>
+  </div>
+
+  
+  <div id="result-box" class="result-box">
+    <h2>النتيجة النهائية 🏆</h2>
+    <div class="result-score" id="final-percentage">0%</div>
+    <div class="badge" id="level-badge"></div>
+    <p id="feedback-text" style="color: var(--subtext); margin-bottom: 18px; line-height: 1.8;"></p>
+    <div class="stat-row" id="stat-row"></div>
+    <div class="cat-bars" id="cat-bars"></div>
+    <div class="review" id="review"></div>
+    <button class="btn-start" onclick="startQuiz()">إعادة بنفس الإعدادات 🔄</button>
+    <button class="btn-ghost" onclick="resetQuiz()">تغيير الإعدادات ⚙️</button>
+    <button class="btn-ghost" onclick="openInfo()">مراجعة ملخص الدرس ℹ️</button>
+  </div>
+</div>
+
+
+<div class="sheet-overlay" id="sheet-overlay" onclick="if(event.target===this)closeInfo()">
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="ملخص الدرس">
+    <div class="sheet-head">
+      <h3>📘 ٣-٥ إثبات التطابق ASA وAAS</h3>
+      <button class="sheet-close" onclick="closeInfo()" aria-label="إغلاق">✕</button>
+    </div>
+    <div class="sheet-tabs" id="sheet-tabs"></div>
+    <div class="sheet-body" id="sheet-body"></div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+  const adg = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[+d]);
+  const E = s => '<bdi dir="ltr">' + (s.length <= 26 ? s.replace(/ /g, '\u00A0') : s) + '</bdi>';
+  const svgWrap = (inner, h) => `<svg direction="ltr" viewBox="0 0 320 ${h || 150}" role="img" aria-label="شكل هندسي" style="color:var(--text);width:100%;max-width:340px;display:block;margin:0 auto">${inner}</svg>`;
+  const sTxt = (x, y, t, c, sz) => `<text x="${x}" y="${y}" text-anchor="middle" font-size="${sz || 15}" font-weight="700" font-style="italic" font-family="Georgia,serif" fill="${c || 'currentColor'}">${t}</text>`;
+
+  const gx = x => 160 + x * 24, gy = y => 124 - y * 24;
+  function figGrid(lines, pts) {
+    let s = '<defs><clipPath id="gclip"><rect x="16" y="4" width="288" height="240"/></clipPath></defs>';
+    for (let x = -6; x <= 6; x++) s += `<line x1="${gx(x)}" y1="4" x2="${gx(x)}" y2="244" stroke="currentColor" stroke-opacity="${x === 0 ? 0.9 : 0.16}" stroke-width="${x === 0 ? 1.6 : 1}"/>`;
+    for (let y = -5; y <= 5; y++) s += `<line x1="16" y1="${gy(y)}" x2="304" y2="${gy(y)}" stroke="currentColor" stroke-opacity="${y === 0 ? 0.9 : 0.16}" stroke-width="${y === 0 ? 1.6 : 1}"/>`;
+    s += sTxt(298, gy(0) - 5, 'x', 'currentColor', 12) + sTxt(gx(0) + 9, 14, 'y', 'currentColor', 12) + sTxt(gx(0) - 7, gy(0) + 13, 'O', 'currentColor', 11);
+    (lines || []).forEach(l => {
+      const dx = l.q[0] - l.p[0], dy = l.q[1] - l.p[1], k = 40;
+      s += `<line clip-path="url(#gclip)" x1="${gx(l.p[0] - dx * k)}" y1="${gy(l.p[1] - dy * k)}" x2="${gx(l.p[0] + dx * k)}" y2="${gy(l.p[1] + dy * k)}" stroke="${l.c || 'var(--primary)'}" stroke-width="2.4"/>`;
+    });
+    (pts || []).forEach(p => { s += `<circle cx="${gx(p.x)}" cy="${gy(p.y)}" r="3.6" fill="${p.c || 'var(--danger)'}"/>` + (p.t ? sTxt(gx(p.x) + (p.dx === undefined ? 11 : p.dx), gy(p.y) + (p.dy === undefined ? -7 : p.dy), p.t, p.c || 'var(--danger)', 14) : ''); });
+    return svgWrap(s, 248);
+  }
+  const grid = (lines, pts) => `<div class="viz-box">${figGrid(lines, pts)}</div>`;
+  const pf = rows => '<table class="pf"><tr><th>الخطوة</th><th>المبرر</th></tr>' + rows.map(r => `<tr><td class="eq">${r[0][0] === '<' ? r[0] : E(r[0])}</td><td>${r[1]}</td></tr>`).join('') + '</table>';
+
+
+
+  const D2R = Math.PI / 180, cotD = a => 1 / Math.tan(a * D2R);
+  const rawAng = (A, B) => { const h = 1 / (cotD(A) + cotD(B)); return [[0, 0], [1, 0], [h * cotD(A), h]]; };
+  const rawSides = (a, b, c) => { const x = (b * b + c * c - a * a) / (2 * c), y = Math.sqrt(Math.max(0, b * b - x * x)); return [[0, 0], [c, 0], [x, y]]; };
+  function fitPts(raw, W, H) {
+    W = W || 250; H = H || 104;
+    const xs = raw.map(p => p[0]), ys = raw.map(p => p[1]), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+    const s = Math.min(W / ((x1 - x0) || 1), H / ((y1 - y0) || 1));
+    return raw.map(p => [160 + (p[0] - (x0 + x1) / 2) * s, 76 - (p[1] - (y0 + y1) / 2) * s]);
+  }
+  const f1 = n => n.toFixed(1);
+  const unitV = (a, b) => { const dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1; return [dx / l, dy / l]; };
+  function drawTri(P, o) {
+    o = o || {};
+    let s = `<polygon points="${P.map(p => f1(p[0]) + ',' + f1(p[1])).join(' ')}" fill="rgba(79,70,229,.08)" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>`;
+    const cen = [(P[0][0] + P[1][0] + P[2][0]) / 3, (P[0][1] + P[1][1] + P[2][1]) / 3];
+    for (let i = 0; i < 3; i++) {
+      const V = P[i], U = P[(i + 1) % 3], W = P[(i + 2) % 3], a = unitV(V, U), b = unitV(V, W);
+      if (o.ang && o.ang[i] != null) { let d = [a[0] + b[0], a[1] + b[1]]; const l = Math.hypot(d[0], d[1]) || 1; d = [d[0] / l, d[1] / l]; const D = o.angD || 29; s += sTxt(V[0] + d[0] * D, V[1] + d[1] * D + 4, o.ang[i], 'currentColor', 12); }
+      if (o.right === i) { const k = 10, p1 = [V[0] + a[0] * k, V[1] + a[1] * k], p3 = [V[0] + b[0] * k, V[1] + b[1] * k], p2 = [p1[0] + b[0] * k, p1[1] + b[1] * k]; s += `<polyline points="${f1(p1[0])},${f1(p1[1])} ${f1(p2[0])},${f1(p2[1])} ${f1(p3[0])},${f1(p3[1])}" fill="none" stroke="var(--danger)" stroke-width="1.6"/>`; }
+      if (o.arcs && o.arcs[i]) { const cr = a[0] * b[1] - a[1] * b[0]; for (let j = 0; j < o.arcs[i]; j++) { const r = 14 + j * 4.5, q1 = [V[0] + a[0] * r, V[1] + a[1] * r], q2 = [V[0] + b[0] * r, V[1] + b[1] * r]; s += `<path d="M${f1(q1[0])},${f1(q1[1])} A${r},${r} 0 0 ${cr > 0 ? 1 : 0} ${f1(q2[0])},${f1(q2[1])}" fill="none" stroke="var(--danger)" stroke-width="1.8"/>`; } }
+      if (o.names) { const d = unitV(cen, V); s += sTxt(V[0] + d[0] * 14, V[1] + d[1] * 14 + 5, o.names[i], 'currentColor', 14); }
+    }
+    for (let i = 0; i < 3; i++) {
+      const U = P[i], V = P[(i + 1) % 3], M = [(U[0] + V[0]) / 2, (U[1] + V[1]) / 2], t = unitV(U, V);
+      let n = [-t[1], t[0]]; if (n[0] * (M[0] - cen[0]) + n[1] * (M[1] - cen[1]) < 0) n = [-n[0], -n[1]];
+      if (o.side && o.side[i] != null) s += sTxt(M[0] + n[0] * 17, M[1] + n[1] * 17 + 4, o.side[i], 'currentColor', 12);
+      const k = (o.ticks || [])[i] || 0;
+      for (let j = 0; j < k; j++) { const c = [M[0] + t[0] * (j - (k - 1) / 2) * 6, M[1] + t[1] * (j - (k - 1) / 2) * 6]; s += `<line x1="${f1(c[0] - n[0] * 6)}" y1="${f1(c[1] - n[1] * 6)}" x2="${f1(c[0] + n[0] * 6)}" y2="${f1(c[1] + n[1] * 6)}" stroke="var(--danger)" stroke-width="2.2"/>`; }
+    }
+    return svgWrap(s, 150);
+  }
+  const vbox = svg => `<div class="viz-box">${svg}</div>`;
+
+  function figTri(angs, texts, o) {
+    o = o || {};
+    const P = fitPts(rawAng(angs[0], angs[1]), o.W, o.H), r = angs.indexOf(90);
+    return drawTri(P, { ang: texts, right: r >= 0 ? r : undefined, names: o.names, ticks: o.ticks, side: o.side, angD: o.angD, arcs: o.arcs });
+  }
+  const sidx = (p, q) => (p + q === 1 ? 0 : p + q === 3 ? 1 : 2);
+  const POS2 = [1, 0, 2];
+  function figPair(angs, t1, t2, nm1, nm2, o) {
+    o = o || {};
+    const a = [angs[0], angs[1], angs[2]], b = [angs[1], angs[0], angs[2]];
+    const crop = s => s.replace('viewBox="0 0 320 150"', 'viewBox="62 0 196 150"');
+    const f1s = figTri(a, t1.ang, { names: nm1, ticks: o.ticks1, arcs: o.arcs1, side: t1.side, W: 140, H: 92, angD: 26 });
+    const f2s = figTri(b, t2.ang, { names: nm2, ticks: o.ticks2, arcs: o.arcs2, side: t2.side, W: 140, H: 92, angD: 26 });
+    return `<div class="viz-box" style="display:flex;gap:4px;direction:ltr"><div style="flex:1;min-width:0">${crop(f1s)}</div><div style="flex:1;min-width:0">${crop(f2s)}</div></div>`;
+  }
+  function pairFor(t1, t2, angs, o) {
+    o = o || {};
+    const nm1 = t1, nm2 = [t2[1], t2[0], t2[2]];
+    const A1 = o.ang1 || [null, null, null], A2 = o.ang2 || [null, null, null];
+    const S1 = [null, null, null], S2 = [null, null, null];
+    if (o.sides1) for (let i = 0; i < 3; i++) { const j = (i + 1) % 3; S1[sidx(i, j)] = o.sides1[sidx(i, j)]; }
+    const tk1 = o.tk || (o.ticks ? [1, 2, 3] : undefined), tk2 = tk1 ? [0, 0, 0] : undefined;
+    if (tk1) { for (let i = 0; i < 3; i++) { const j = (i + 1) % 3; tk2[sidx(POS2[i], POS2[j])] = tk1[sidx(i, j)]; } }
+    if (o.side2) for (let k = 0; k < 3; k++) S2[k] = o.side2[k];
+    return figPair(angs, { ang: A1, side: o.sides1 || S1 }, { ang: A2, side: o.side2 || S2 }, nm1, nm2, { ticks1: tk1, ticks2: tk2, arcs1: o.arcs, arcs2: o.arcs ? [o.arcs[1], o.arcs[0], o.arcs[2]] : undefined });
+  }
+
+  const LESSON = {
+    badges: ['🌟 خبير ASA وAAS', '👏 متقن', '📘 جيد، يحتاج إلى مراجعة', '📝 ابدأ بمراجعة الملخص'],
+    fbs: ['أداء ممتاز! تفرّق بين المسلمات والنظرية وتكتب البراهين بثقة.',
+      'مستواك قوي. راجع الأسئلة الخاطئة أدناه لتصل إلى الإتقان.',
+      'أنت في الطريق الصحيح. تذكّر: ASA ضلع محصور بين زاويتين، و AAS ضلع غير محصور.',
+      'لا بأس، افتح أيقونة (i) واقرأ الملخص وأمثلة الكتاب، ثم جرّب مستوى أسهل.']
+  };
+  const S2i = k => [0, 2, 1][k], V2i = v => [1, 0, 2][v];
+  const asaFig = pairFor(['A', 'B', 'C'], ['D', 'E', 'F'], [60, 80, 40], { tk: [1, 0, 0], arcs: [1, 2, 0] });
+  const aasFig = pairFor(['A', 'B', 'C'], ['D', 'E', 'F'], [60, 80, 40], { tk: [0, 1, 0], arcs: [1, 2, 0] });
+  const ex1Fig = pairFor(['P', 'Q', 'S'], ['R', 'Q', 'S'], [50, 70, 60], { tk: [0, 1, 0], arcs: [0, 1, 2] });
+  const ex2Fig = pairFor(['A', 'C', 'D'], ['E', 'C', 'B'], [50, 70, 60], { tk: [0, 1, 0], arcs: [1, 0, 0] });
+  const ex3Fig = pairFor(['B', 'A', 'C'], ['E', 'A', 'D'], [40, 60, 80], { tk: [0, 1, 0], arcs: [0, 1, 2] });
+
+  const INFO_TABS = [
+    { id: 'sum', title: '📝 الملخص', html: `
+      <h4>ما فكرة الدرس؟</h4>
+      <p>تعلّمنا ${E('SSS')} و ${E('SAS')}. وهنا نتعلّم طريقتين جديدتين لإثبات التطابق تعتمدان على <b>زاويتين وضلع</b>: ${E('ASA')} و ${E('AAS')}.</p>
+      <h4>الضلع المحصور</h4>
+      <div class="idea-card">الضلع الواقع بين زاويتين متتاليتين لمضلع يُسمّى <b>ضلعًا محصورًا</b>. مثلًا في ${E('△ABC')} الضلع ${E('AC')} محصور بين ${E('∠A')} و ${E('∠C')}.</div>
+      <h4>مسلمة ٣.٣: ${E('ASA')} زاويتان وضلع محصور بينهما</h4>
+      <div class="idea-card">إذا طابقت زاويتان والضلع المحصور بينهما في مثلث نظائرها في مثلث آخر، فإن المثلثين متطابقان.</div>
+      ${asaFig}
+      <p>${E('∠A ≅ ∠D')} ، ${E('AB ≅ DE')} ، ${E('∠B ≅ ∠E')} ⟸ ${E('△ABC ≅ △DEF')}</p>
+      <h4>نظرية ٣.٥: ${E('AAS')} زاويتان وضلع غير محصور بينهما</h4>
+      <div class="idea-card">إذا طابقت زاويتان وضلع غير محصور بينهما في مثلث نظائرها في مثلث آخر، فإن المثلثين متطابقان.</div>
+      ${aasFig}
+      <p>${E('∠A ≅ ∠D')} ، ${E('∠B ≅ ∠E')} ، ${E('BC ≅ EF')} ⟸ ${E('△ABC ≅ △DEF')}</p>
+      <div class="idea-card"><b>لماذا AAS نظرية وليست مسلمة؟</b> لأنها تُبرهن: بتطابق زاويتين تتطابق الثالثة (نظرية الزاوية الثالثة)، فنحصل على ${E('ASA')}.</div>
+      <h4>ملخص طرائق إثبات التطابق</h4>
+      <table class="pf"><tr><th>الطريقة</th><th>المعطيات المتطابقة</th></tr>
+        <tr><td class="eq">${E('SSS')}</td><td>ثلاثة أضلاع</td></tr>
+        <tr><td class="eq">${E('SAS')}</td><td>ضلعان والزاوية المحصورة بينهما</td></tr>
+        <tr><td class="eq">${E('ASA')}</td><td>زاويتان والضلع المحصور بينهما</td></tr>
+        <tr><td class="eq">${E('AAS')}</td><td>زاويتان وضلع غير محصور</td></tr></table>
+      <div class="idea-card" style="border-color:var(--danger)"><b>لا تكفي وحدها:</b> ${E('AAA')} (ثلاث زوايا فقط) و ${E('SSA')} (ضلعان وزاوية غير محصورة بينهما).</div>
+      <h4>استعمال المثلثات المتطابقة في القياس</h4>
+      <p>نستعمل التطابق لقياس مسافات يصعب قياسها مباشرة، كعرض نهر: نُنشئ مثلثًا يطابق مثلثًا لا يمكن قياس أحد أضلاعه، ثم نقيس الضلع المناظر.</p>` },
+
+    { id: 'ideas', title: '⭐ أفكار أساسية', html: `
+      <div class="idea-card"><b>١) ASA:</b> الضلع <b>بين</b> الزاويتين. حدّد رأسَي الزاويتين فيكون الضلع الواصل بينهما هو المحصور.</div>
+      <div class="idea-card"><b>٢) AAS:</b> الضلع ليس بين الزاويتين، أي يلامس زاوية واحدة فقط.</div>
+      <div class="idea-card"><b>٣) زاويتان وأي ضلع مناظر:</b> يكفي لإثبات التطابق (ASA أو AAS) لأن الزاوية الثالثة تتطابق تلقائيًا.</div>
+      <div class="idea-card"><b>٤) الزاوية المشتركة:</b> إذا اشترك مثلثان في زاوية فهي تطابق نفسها بخاصية الانعكاس، وتُحسب إحدى الزاويتين.</div>
+      <div class="idea-card"><b>٥) الضلع المشترك:</b> يطابق نفسه بخاصية الانعكاس للتطابق، وغالبًا يكون هو الضلع المحصور في ASA.</div>
+      <div class="idea-card"><b>٦) منصّف الزاوية:</b> يقسم الزاوية إلى زاويتين متطابقتين (تعريف منصف الزاوية).</div>
+      <div class="idea-card"><b>٧) المتوازيان:</b> يعطيان زاويتين داخليتين متبادلتين متطابقتين، فهما مفيدتان لإيجاد الزوايا في ASA وAAS.</div>
+      <div class="idea-card"><b>٨) الزاويتان المتقابلتان بالرأس:</b> متطابقتان، وكثيرًا ما تكونان إحدى الزاويتين المطلوبتين.</div>
+      <div class="idea-card"><b>٩) الزوايا القائمة:</b> جميعها متطابقة، وتفيد عند وجود مستقيمين متعامدين.</div>
+      <div class="idea-card"><b>١٠) بعد إثبات التطابق:</b> العناصر المتناظرة في المثلثين المتطابقين متطابقة، فنستنتج بقية الأضلاع والزوايا.</div>` },
+
+    { id: 'vocab', title: '📚 المفردات والتعاريف', html: `
+      <div class="def-card"><span class="term">الضلع المحصور</span><span class="en">included side</span><br>الضلع الواقع بين زاويتين متتاليتين لمضلع.</div>
+      <div class="def-card"><span class="term">مسلمة ASA</span><br>تطابق زاويتين والضلع المحصور بينهما يكفي لتطابق المثلثين.</div>
+      <div class="def-card"><span class="term">نظرية AAS</span><br>تطابق زاويتين وضلع غير محصور بينهما يكفي لتطابق المثلثين.</div>
+      <h4>مراجعة</h4>
+      <div class="def-card"><span class="term">منصف الزاوية</span><br>شعاع يقسم الزاوية إلى زاويتين متطابقتين.</div>
+      <div class="def-card"><span class="term">نقطة المنتصف</span><br>تقسم القطعة إلى قطعتين متطابقتين.</div>
+      <div class="def-card"><span class="term">الزاويتان المتبادلتان داخليًا</span><br>تتطابقان إذا كان المستقيمان متوازيين.</div>
+      <div class="def-card"><span class="term">البرهان الحر / التسلسلي / ذو العمودين</span><br>ثلاثة أشكال لكتابة البرهان.</div>` },
+
+    { id: 'proof', title: '🧩 البراهين', html: `
+      <h4>مثال ١: برهان ذو عمودين بالمسلمة ASA</h4>
+      <p>المعطيات: ${E('QS')} تنصّف ${E('∠PQR')} ، ${E('∠PSQ ≅ ∠RSQ')}<br>المطلوب: ${E('△PQS ≅ △RQS')}</p>
+      ${ex1Fig}
+      ${pf([['<span class="eqv">' + E('QS') + ' تنصّف ' + E('∠PQR') + '، ' + E('∠PSQ ≅ ∠RSQ') + '</span>', 'معطيات'], ['∠PQS ≅ ∠RQS', 'تعريف منصّف الزاوية'], ['QS ≅ QS', 'خاصية الانعكاس للتطابق'], ['△PQS ≅ △RQS', 'مسلمة ASA']])}
+      <h4>مثال ٢: برهان بالنظرية AAS</h4>
+      <p>المعطيات: ${E('∠DAC ≅ ∠BEC')} ، ${E('DC ≅ BC')}<br>المطلوب: ${E('△ACD ≅ △ECB')}</p>
+      ${ex2Fig}
+      ${pf([['∠DAC ≅ ∠BEC ، DC ≅ BC', 'معطيات'], ['∠C ≅ ∠C', 'خاصية الانعكاس (زاوية مشتركة)'], ['△ACD ≅ △ECB', 'نظرية AAS']])}
+      <h4>برهان من الحياة: عرض النهر (ASA)</h4>
+      <p>المعطيات: ${E('CB ⊥ CD')} ، ${E('DE ⊥ CD')} ، ${E('AC ≅ AD')}<br>المطلوب: ${E('△BAC ≅ △EAD')} ثم ${E('CB ≅ DE')}</p>
+      ${ex3Fig}
+      ${pf([['CB ⊥ CD ، DE ⊥ CD', 'معطيات'], ['∠BCA ≅ ∠EDA', 'جميع الزوايا القائمة متطابقة'], ['AC ≅ AD', 'معطى'], ['∠BAC ≅ ∠EAD', 'نظرية الزاويتين المتقابلتين بالرأس'], ['△BAC ≅ △EAD', 'مسلمة ASA'], ['CB ≅ DE', 'العناصر المتناظرة في المثلثين المتطابقين متطابقة']])}
+      <div class="idea-card" style="margin-top:8px"><b>فكرة:</b> ابحث عن زاويتين متطابقتين ثم عن ضلع؛ فإن كان بينهما فهو ASA، وإلا فهو AAS.</div>` },
+
+    { id: 'ex', title: '✅ أمثلة الكتاب', html: `
+      <div class="ex-card"><div class="ex-t">مثال ١: استعمال ASA</div>
+        ${E('QS')} تنصّف ${E('∠PQR')} و ${E('∠PSQ ≅ ∠RSQ')}. أثبت ${E('△PQS ≅ △RQS')}.
+        <div style="margin-top:6px">${E('∠PQS ≅ ∠RQS')} (منصف الزاوية)، و ${E('QS ≅ QS')} (انعكاس) وهو محصور بين ${E('∠PQS')} و ${E('∠PSQ')}، فتتحقق ${E('ASA')}.</div></div>
+      <div class="ex-card"><div class="ex-t">مثال ٢: استعمال AAS</div>
+        ${E('∠DAC ≅ ∠BEC')} و ${E('DC ≅ BC')}. الزاوية ${E('∠C')} مشتركة فتطابق نفسها، والضلع ${E('DC')} غير محصور بين ${E('∠A')} و ${E('∠C')}، فتتحقق ${E('AAS')}.</div>
+      <div class="ex-card"><div class="ex-t">مثال ٣: من واقع الحياة (قياس المسافات)</div>
+        أراد أكرم حساب المسافة ${E('CB')} بين نقطتين على ضفتي نهر، فعيّن نقطة ${E('D')} بحيث ${E('CB ⊥ CD')} و ${E('DE ⊥ CD')} و ${E('AC ≅ AD')}. بإثبات ${E('△BAC ≅ △EAD')} بالمسلمة ${E('ASA')} نجد أن ${E('CB ≅ DE')}، فإذا كان ${E('DE = 8 ft')} فإن ${E('CB = 8 ft')} أيضًا.</div>
+      <div class="ex-card"><div class="ex-t">بناء جسر (تأكد، مثال ٣)</div>
+        ${E('CA ⊥ AB')} و ${E('CD ⊥ CA')} و ${E('E')} منتصف ${E('CA')}، والنقاط ${E('D, E, B')} على استقامة واحدة. المثلثان ${E('ABE')} و ${E('CDE')} متطابقان بالمسلمة ${E('ASA')} (زاويتان قائمتان، ${E('AE ≅ CE')}، والزاويتان المتقابلتان بالرأس)، فتكون ${E('AB ≅ CD')}. فإذا كان ${E('CD = 60 m')} فإن ${E('AB = 60 m')}.</div>
+      <div class="ex-card"><div class="ex-t">إنشاء هندسي (ASA)</div>
+        ارسم مستقيمًا وعيّن ${E('X')} وأنشئ ${E('XZ ≅ AC')}، ثم أنشئ عند ${E('X')} زاوية تطابق ${E('∠A')} وعند ${E('Z')} زاوية تطابق ${E('∠C')}، وسمِّ تقاطع ضلعي الزاويتين ${E('Y')}.</div>` }
+  ];
+  function randInt(a, b) { return Math.floor(Math.random() * (b - a + 1)) + a; }
+  function pick(arr) { return arr[randInt(0, arr.length - 1)]; }
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) { const j = randInt(0, i); [a[i], a[j]] = [a[j], a[i]]; }
+    return a;
+  }
+  function sample(arr, n) { return shuffle(arr).slice(0, n); }
+  const AD = '٠١٢٣٤٥٦٧٨٩';
+  function N(n) {
+    let s = String(n);
+    const neg = s[0] === '-'; if (neg) s = s.slice(1);
+    s = s.replace(/\d/g, d => AD[+d]).replace('.', '٫');
+    return '⁦' + (neg ? '−' : '') + s + '⁩';
+  }
+  function L(s) { return '⁦' + s + '⁩'; }
+  function digitsAr(s) { return String(s).replace(/\d/g, d => AD[+d]); }
+  function isPrime(n) { if (n < 2) return false; for (let i = 2; i * i <= n; i++) if (n % i === 0) return false; return true; }
+  function isSquare(n) { const r = Math.round(Math.sqrt(n)); return r * r === n; }
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+
+  function build(o) {
+    const seen = new Set([o.correct]);
+    const wr = [];
+    for (const w of o.wrongs) { if (!seen.has(w)) { seen.add(w); wr.push(w); } }
+    const need = o.nOpts || 4;
+    if (wr.length < need - 1) throw new Error('not enough distractors: ' + o.prompt);
+    const picked = o.fixedOrder ? wr.slice(0, need - 1) : sample(wr, need - 1);
+    let options = [o.correct, ...picked];
+    if (o.fixedOrder && o.order) options = o.order.slice();
+    else options = shuffle(options);
+    return {
+      cat: o.cat, d: o.d, prompt: o.prompt, seq: o.seq || null, seqWords: !!o.seqWords, extra: o.extra || '',
+      options, correct: options.indexOf(o.correct), hint: o.hint || '', explain: o.explain || ''
+    };
+  }
+
+  function numWrongs(correct, cands, fmt) {
+    const out = [];
+    const add = v => { if (v !== correct && !out.includes(v)) out.push(v); };
+    cands.forEach(add);
+    let k = 1;
+    while (out.length < 6) { add(correct + k); add(correct - k); k++; }
+    return out.map(fmt);
+  }
+
+
+  const SYM_ATOM = '~?[pqr]';
+  const SYM_GRP = `(?:~\\(${SYM_ATOM}\\s*[∧∨]\\s*${SYM_ATOM}\\)|~\\(~[pqr]\\)|${SYM_ATOM})`;
+  const SYM_RE_SRC = `(?<![A-Za-z])${SYM_GRP}(?:\\s*[→∧∨]\\s*${SYM_GRP})*(?![A-Za-z])`;
+
+  const CAT = {
+    post: { name: 'اختر المسلمة أو النظرية', icon: '🎯' },
+    incl: { name: 'الضلع المحصور', icon: '📐' },
+    alg: { name: 'قيم مجهولة (جبر)', icon: '🧮' },
+    proof: { name: 'البراهين', icon: '📜' },
+    apply: { name: 'تطبيقات حياتية', icon: '🌉' },
+    reason: { name: 'دائمًا • أحيانًا • أبدًا', icon: '🧠' },
+    error: { name: 'اكتشف الخطأ', icon: '🔍' },
+    concepts: { name: 'مفاهيم ومفردات', icon: '💡' }
+  };
+  const DIFF_NAME = { 1: 'سهل', 2: 'متوسط', 3: 'صعب' };
+  const rnd = (lo, hi) => randInt(lo, hi);
+  const MN = '−';
+  const gcd = (a, b) => (b ? gcd(b, a % b) : Math.abs(a));
+  const sgn = n => (n < 0 ? MN : '') + Math.abs(n);
+  const uniq = a => [...new Set(a)];
+  function autoL(str) {
+    str = String(str).split(/(\u2066[^\u2069]*\u2069)/).map(seg => seg.startsWith('\u2066') ? seg : seg.replace(/\d+(?:\.\d+)?°/g, m => L(m))).join('');
+    return String(str).split(/(⁦[^⁩]*⁩)/).map(seg => seg.startsWith('⁦') ? seg : seg.replace(/[△∠]*[A-Za-z][^؀-ۿ،؟<>]*/g, m => { let t = m.replace(/[\s.,:;،]+$/, ''); while (t.endsWith(')') && (t.match(/\(/g) || []).length < (t.match(/\)/g) || []).length) t = t.slice(0, -1).replace(/[\s.,:;،]+$/, ''); return L(t) + m.slice(t.length); })).join('');
+  }
+  const D = n => L(n + '°');
+  const fN = v => (v > 0 ? L(String(v)) : null);
+  const wN = (c, cands) => numWrongs(c, cands, fN).filter(Boolean);
+  const fD = v => (v > 0 && v < 180 ? L(v + '°') : null);
+  const wD = (c, cands) => numWrongs(c, cands, fD).filter(Boolean);
+  const exp = (a, b) => (a === 1 ? 'x' : a + 'x') + (b === 0 ? '' : (b < 0 ? ' − ' : ' + ') + Math.abs(b));
+  const expy = (a, b) => (a === 1 ? 'y' : a + 'y') + (b === 0 ? '' : (b < 0 ? ' − ' : ' + ') + Math.abs(b));
+  const TRI = [['A', 'B', 'C'], ['D', 'E', 'F'], ['H', 'J', 'K'], ['L', 'M', 'N'], ['P', 'Q', 'R'], ['R', 'S', 'T'], ['X', 'Y', 'Z'], ['G', 'H', 'I'], ['U', 'V', 'W']];
+  function twoTris() { for (;;) { const a = pick(TRI), b = pick(TRI); if (!a.some(x => b.includes(x))) return [a, b]; } }
+  const PERMS = [[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]];
+  const stm = (t1, t2) => L('△' + t1.join('') + '\u00A0≅\u00A0△' + t2.join(''));
+  const angL = n => L('∠' + n), sdL = (a, b) => L(a + b);
+  const angSet = () => { for (;;) { const a = rnd(30, 100), b = rnd(30, 100), c = 180 - a - b; if (c >= 25) return [a, b, c]; } };
+  const dg = a => a.map(D).join('، ');
+
+  const T2P = () => { const [a, b] = twoTris(), p = pick(PERMS); return [a, p.map(k => b[k])]; };
+  const csd = (t1, t2, i) => L(t1[i] + t1[(i + 1) % 3] + ' ≅ ' + t2[i] + t2[(i + 1) % 3]);
+  const cag = (t1, t2, v) => L('∠' + t1[v] + ' ≅ ∠' + t2[v]);
+  const figFor = (t1, t2, tk, arcs) => pairFor(t1, t2, angSet(), { tk: tk || [0, 0, 0], arcs });
+  const NOT = 'لا تكفي المعطيات لإثبات التطابق';
+  const LBL = { SSS: 'SSS', SAS: 'SAS', ASA: 'ASA', AAS: 'AAS', NO: NOT };
+  function kindData(kind, t1, t2) {
+    const s = rnd(0, 2), s1 = (s + 1) % 3, s2 = (s + 2) % 3, tk = [0, 0, 0], arcs = [0, 0, 0];
+    if (kind === 'SSS') return { facts: [0, 1, 2].map(i => csd(t1, t2, i)), tk: [1, 2, 3], arcs, v: 'SSS', why: 'ثلاثة أضلاع متناظرة متطابقة (SSS).' };
+    if (kind === 'SAS') { tk[s] = 1; tk[s1] = 2; arcs[s1] = 1; return { facts: [csd(t1, t2, s), cag(t1, t2, s1), csd(t1, t2, s1)], tk, arcs, v: 'SAS', why: `الزاوية ${angL(t1[s1])} محصورة بين الضلعين المتطابقين، فتتحقق SAS.` }; }
+    if (kind === 'ASA') { tk[s] = 1; arcs[s] = 1; arcs[s1] = 2; return { facts: [cag(t1, t2, s), csd(t1, t2, s), cag(t1, t2, s1)], tk, arcs, v: 'ASA', why: `الضلع ${sdL(t1[s], t1[s1])} محصور بين الزاويتين ${angL(t1[s])} و${angL(t1[s1])}، فتتحقق ASA.` }; }
+    if (kind === 'AAS') { tk[s1] = 1; arcs[s] = 1; arcs[s1] = 2; return { facts: [cag(t1, t2, s), cag(t1, t2, s1), csd(t1, t2, s1)], tk, arcs, v: 'AAS', why: `الضلع ${sdL(t1[s1], t1[s2])} غير محصور بين الزاويتين ${angL(t1[s])} و${angL(t1[s1])}، فتتحقق AAS.` }; }
+    if (kind === 'SSA') { tk[s] = 1; tk[s1] = 2; arcs[s] = 1; return { facts: [csd(t1, t2, s), csd(t1, t2, s1), cag(t1, t2, s)], tk, arcs, v: 'NO', why: `الزاوية ${angL(t1[s])} ليست محصورة بين الضلعين (SSA)، فلا تكفي المعطيات.` }; }
+    if (kind === 'AAA') return { facts: [0, 1, 2].map(i => cag(t1, t2, i)), tk, arcs: [1, 2, 3], v: 'NO', why: 'ثلاث زوايا فقط (AAA) لا تثبت التطابق.' };
+    if (kind === 'AA') { arcs[s] = 1; arcs[s1] = 2; return { facts: [cag(t1, t2, s), cag(t1, t2, s1)], tk, arcs, v: 'NO', why: 'زاويتان فقط لا تكفيان، ويلزم ضلع متناظر.' }; }
+    tk[s] = 1; tk[s1] = 2; return { facts: [csd(t1, t2, s), csd(t1, t2, s1)], tk, arcs, v: 'NO', why: 'ضلعان متطابقان فقط، ويلزم عنصر ثالث.' };
+  }
+  const postQ = (d, kinds, fig) => {
+    const [t1, t2] = T2P(), kd = kindData(pick(kinds), t1, t2), c = LBL[kd.v];
+    const base = fig ? `الأضلاع التي عليها العدد نفسه من الشرطات متطابقة، والزوايا التي عليها العدد نفسه من الأقواس متطابقة. ما الذي يثبت أن ${stm(t1, t2)}؟` : `المعطيات: ${shuffle(kd.facts).join('، ')}. ما الذي يثبت أن ${stm(t1, t2)}؟`;
+    return build({ cat: 'post', d, nOpts: 4, prompt: base, extra: fig ? figFor(t1, t2, kd.tk, kd.arcs) : '', correct: c, wrongs: Object.values(LBL).filter(x => x !== c), hint: 'حدّد الزوايا والأضلاع المتطابقة وموقع الضلع بالنسبة إلى الزاويتين.', explain: kd.why });
+  };
+  const GEN_POST = [
+    { d: 1, w: 4, fn: () => postQ(1, ['ASA', 'AAS', 'SSS', 'SAS'], true) },
+    { d: 1, w: 3, fn: () => postQ(1, ['ASA', 'AAS'], false) },
+    { d: 2, w: 4, fn: () => postQ(2, ['ASA', 'AAS', 'SSA', 'AAA', 'AA'], true) },
+    { d: 2, w: 4, fn: () => postQ(2, ['ASA', 'AAS', 'SAS', 'SSA', 'AAA'], false) },
+    { d: 3, w: 4, fn() {
+      const [t1, t2] = T2P(), v1 = rnd(0, 2), v2 = (v1 + 1) % 3 === 0 ? 1 : (v1 + 1) % 3, a = Math.min(v1, v2), bb = Math.max(v1, v2), sd = rnd(0, 2);
+      const sidesOf = k => [k, (k + 1) % 3], inc = (sidesOf(sd).includes(v1) && sidesOf(sd).includes(v2));
+      const facts = shuffle([cag(t1, t2, v1), cag(t1, t2, v2), csd(t1, t2, sd)]);
+      const c = inc ? 'ASA' : 'AAS';
+      return build({ cat: 'post', d: 3, nOpts: 4, prompt: `المعطيات: ${facts.join('، ')}. ما الذي يثبت أن ${stm(t1, t2)}؟`, correct: c, wrongs: Object.values(LBL).filter(x => x !== c), hint: 'هل الضلع المعطى بين رأسي الزاويتين؟', explain: inc ? `الضلع ${sdL(t1[sd], t1[(sd + 1) % 3])} محصور بين رأسي الزاويتين، فتتحقق ASA.` : `الضلع ${sdL(t1[sd], t1[(sd + 1) % 3])} غير محصور بين رأسي الزاويتين، فتتحقق AAS.` });
+    } },
+    { d: 3, w: 4, fn() {
+      const [t1, t2] = T2P(), vs = shuffle([0, 1, 2]).slice(0, 2), sd = rnd(0, 2);
+      const info = [cag(t1, t2, vs[0]), cag(t1, t2, vs[1])];
+      const s2 = [sd, (sd + 1) % 3], isInc = s2.includes(vs[0]) && s2.includes(vs[1]);
+      return build({ cat: 'post', d: 3, nOpts: 4, prompt: `${info.join('، ')}. ما المعلومة الإضافية التي <b>لا</b> تكفي لإثبات أن ${stm(t1, t2)}؟`, correct: cag(t1, t2, [0, 1, 2].find(v => !vs.includes(v))), wrongs: [0, 1, 2].map(k => csd(t1, t2, k)), hint: 'زاويتان وأي ضلع متناظر يكفي؛ لكن ثلاث زوايا لا تكفي.', explain: `ثلاث زوايا متطابقة (AAA) لا تكفي، أما أي ضلع متناظر مع الزاويتين فيعطي ASA أو AAS.` });
+    } },
+    { d: 3, w: 3, fn() {
+      const [t1, t2] = T2P(), s = rnd(0, 2), s1 = (s + 1) % 3, s2 = (s + 2) % 3;
+      const c = [csd(t1, t2, s), cag(t1, t2, s), cag(t1, t2, s1)].join('، ');
+      return build({ cat: 'post', d: 3, nOpts: 4, prompt: `أي مجموعة معطيات تكفي لإثبات أن ${stm(t1, t2)} بالمسلمة ASA؟`, correct: c, wrongs: [[csd(t1, t2, s), csd(t1, t2, s1), cag(t1, t2, s)].join('، '), [cag(t1, t2, 0), cag(t1, t2, 1), cag(t1, t2, 2)].join('، '), [cag(t1, t2, s), cag(t1, t2, s1), csd(t1, t2, s1)].join('، ')], hint: 'ASA: الضلع بين الزاويتين.', explain: `الضلع ${sdL(t1[s], t1[s1])} بين رأسي الزاويتين ${angL(t1[s])} و${angL(t1[s1])}.` });
+    } }
+  ];
+
+  const GEN_INCL = [
+    { d: 1, w: 4, fn() {
+      const t = pick(TRI), i = rnd(0, 2), j = (i + 1) % 3, k = (i + 2) % 3, swap = Math.random() < 0.5;
+      return build({ cat: 'incl', d: 1, nOpts: 3, prompt: `في المثلث ${L('△' + t.join(''))}، ما الضلع المحصور بين الزاويتين ${angL(swap ? t[j] : t[i])} و${angL(swap ? t[i] : t[j])}؟`, correct: sdL(t[i], t[j]), wrongs: [sdL(t[j], t[k]), sdL(t[k], t[i])], hint: 'الضلع الواصل بين رأسي الزاويتين.', explain: `الضلع الواصل بين ${L(t[i])} و${L(t[j])} هو ${sdL(t[i], t[j])}.` });
+    } },
+    { d: 1, w: 4, fn() {
+      const t = pick(TRI), i = rnd(0, 2), j = (i + 1) % 3, k = (i + 2) % 3;
+      return build({ cat: 'incl', d: 1, nOpts: 3, prompt: `في المثلث ${L('△' + t.join(''))}، الضلع ${sdL(t[i], t[j])} محصور بين أي زاويتين؟`, correct: `${angL(t[i])} و${angL(t[j])}`, wrongs: [`${angL(t[j])} و${angL(t[k])}`, `${angL(t[k])} و${angL(t[i])}`], hint: 'رأسا الزاويتين هما طرفا الضلع.', explain: `طرفا الضلع ${sdL(t[i], t[j])} هما ${L(t[i])} و${L(t[j])}.` });
+    } },
+    { d: 2, w: 4, fn() {
+      const [t1, t2] = T2P(), i = rnd(0, 2), j = (i + 1) % 3, k = (i + 2) % 3;
+      return build({ cat: 'incl', d: 2, nOpts: 4, prompt: `${cag(t1, t2, i)} و${cag(t1, t2, j)}. ما الضلعان اللذان يلزم أن يتطابقا لإثبات أن ${stm(t1, t2)} بالمسلمة ASA؟`, correct: csd(t1, t2, i), wrongs: [csd(t1, t2, j), csd(t1, t2, k), cag(t1, t2, k)], hint: 'الضلع بين الزاويتين المعطاتين.', explain: `الضلع المحصور بين ${angL(t1[i])} و${angL(t1[j])} هو ${sdL(t1[i], t1[j])}، فيلزم ${csd(t1, t2, i)}.` });
+    } },
+    { d: 2, w: 4, fn() {
+      const [t1, t2] = T2P(), i = rnd(0, 2), j = (i + 1) % 3, a = rnd(30, 80), b = rnd(30, 80), len = rnd(5, 20);
+      if (a + b >= 150) return GEN_INCL[3].fn();
+      const sd = (t, n) => L(t[i] + t[j] + ' = ' + n + ' cm');
+      return build({ cat: 'incl', d: 2, nOpts: 4, prompt: `في ${L('△' + t1.join(''))}: ${L('m∠' + t1[i] + ' = ' + a + '°')} و${L('m∠' + t1[j] + ' = ' + b + '°')} و${sd(t1, len)}. وفي ${L('△' + t2.join(''))}: ${L('m∠' + t2[i] + ' = ' + a + '°')} و${L('m∠' + t2[j] + ' = ' + b + '°')}. ما طول ${sdL(t2[i], t2[j])} الذي يجعل المثلثين متطابقين بالمسلمة ASA؟`, correct: L(len + ' cm'), wrongs: [L((len + 2) + ' cm'), L((len * 2) + ' cm'), L((len - 1) + ' cm')], hint: 'الضلع المحصور متطابق.', explain: `الضلع ${sdL(t2[i], t2[j])} محصور بين الزاويتين فيطابق ${sdL(t1[i], t1[j])} وطوله ${L(len + ' cm')}.` });
+    } },
+    { d: 3, w: 4, fn() {
+      const [t1, t2] = T2P(), v = shuffle([0, 1, 2]), p = v[0], q = v[1], r = v[2];
+      const sideOf = (x, y) => [0, 1, 2].find(k => (k === x && (k + 1) % 3 === y) || (k === y && (k + 1) % 3 === x));
+      const inc = csd(t1, t2, sideOf(p, q)), aas1 = csd(t1, t2, sideOf(q, r)), aas2 = csd(t1, t2, sideOf(r, p));
+      return build({ cat: 'incl', d: 3, nOpts: 3, prompt: `${cag(t1, t2, p)} و${cag(t1, t2, q)}. أي المعلومات الآتية تعطي المسلمة ASA (لا AAS)؟`, correct: inc, wrongs: [aas1, aas2], hint: 'ASA: الضلع بين رأسي الزاويتين المعطاتين.', explain: `الزاويتان عند ${L(t1[p])} و${L(t1[q])} والضلع الواصل بينهما ${sdL(t1[p], t1[q])} محصور، فهو ASA؛ والضلعان الآخران يعطيان AAS.` });
+    } },
+    { d: 3, w: 4, fn() {
+      const [t1, t2] = T2P(), v = shuffle([0, 1, 2]), p = v[0], q = v[1], r = v[2];
+      const sideOf = (x, y) => [0, 1, 2].find(k => (k === x && (k + 1) % 3 === y) || (k === y && (k + 1) % 3 === x));
+      const aas1 = csd(t1, t2, sideOf(q, r));
+      return build({ cat: 'incl', d: 3, nOpts: 3, prompt: `${cag(t1, t2, p)} و${cag(t1, t2, q)} و${aas1}. الضلع ${sdL(t1[q], t1[r])} هو ضلع:`, correct: 'غير محصور بين الزاويتين، فالمسلمة AAS', wrongs: ['محصور بين الزاويتين، فالمسلمة ASA', 'محصور بين الزاويتين، فالمسلمة SAS'], hint: 'هل الضلع يمرّ بالرأس الثالث؟', explain: `رأسا الزاويتين ${L(t1[p])} و${L(t1[q])} والضلع ${sdL(t1[q], t1[r])} يمرّ بالرأس الثالث، فهو غير محصور (AAS).` });
+    } }
+  ];
+
+  const tvals = () => { for (;;) { const a = rnd(5, 16), b = rnd(5, 16), c = rnd(5, 16); if (a + b > c && a + c > b && b + c > a && new Set([a, b, c]).size === 3) return [a, b, c]; } };
+  const POSTS = ['ASA', 'AAS'];
+  const gl = (p, q) => (p < 0 ? MN : '') + Math.abs(p) + 'y' + (q === 0 ? '' : (q < 0 ? ' − ' : ' + ') + Math.abs(q));
+  const GEN_ALG = [
+    { d: 1, w: 5, fn() {
+      const t1 = ['A', 'B', 'C'], t2 = ['D', 'E', 'F'], a = angSet(), i = rnd(0, 2), ps = pick(POSTS);
+      let p, x, q; do { p = rnd(2, 9); x = rnd(3, 25); q = a[i] - p * x; } while (Math.abs(q) > 20 || q === 0);
+      const A2 = [null, null, null]; A2[V2i(i)] = `(${exp(p, q)})°`;
+      return build({ cat: 'alg', d: 1, nOpts: 4, prompt: `${stm(t1, t2)} بالمسلمة ${ps}. أوجد قيمة ${L('x')}.`, extra: pairFor(t1, t2, a, { ang1: a.map(v => v + '°'), ang2: A2 }), correct: L(String(x)), wrongs: wN(x, [Math.round(a[i] / p), x + 1, x - 1, Math.round((a[i] + q) / p), x + 2, x - 2]), hint: 'الزاويتان المتناظرتان متساويتا القياس.', explain: `${L(exp(p, q) + ' = ' + a[i])} ⟸ ${L('x = ' + x)}.` });
+    } },
+    { d: 1, w: 4, fn() {
+      const t1 = ['A', 'B', 'C'], t2 = ['D', 'E', 'F'], nums = tvals(), k = rnd(0, 2), ps = pick(POSTS);
+      let p, x, q; do { p = rnd(2, 5); x = rnd(2, 9); q = nums[k] - p * x; } while (q === 0 || q < -4 || q > 12);
+      const S2 = [null, null, null]; S2[S2i(k)] = exp(p, q);
+      return build({ cat: 'alg', d: 1, nOpts: 4, prompt: `${stm(t1, t2)} بالمسلمة ${ps}. أوجد قيمة ${L('x')}.`, extra: pairFor(t1, t2, angSet(), { sides1: nums.map(String), side2: S2 }), correct: L(String(x)), wrongs: wN(x, [x + 1, x - 1, Math.round(nums[k] / p), x + 2, x - 2]), hint: 'الضلعان المتناظران متساويان في الطول.', explain: `${L(exp(p, q) + ' = ' + nums[k])} ⟸ ${L('x = ' + x)}.` });
+    } },
+    { d: 2, w: 5, fn() {
+      const t1 = ['A', 'B', 'C'], t2 = ['D', 'E', 'F'], i = rnd(0, 2), k = rnd(0, 2), a = angSet(), nums = tvals();
+      let x, p1, q1, p2, q2;
+      for (let t = 0; t < 400; t++) { x = rnd(2, 9); p1 = rnd(2, 9); q1 = a[i] - p1 * x; p2 = rnd(2, 5); q2 = nums[k] - p2 * x; if (q1 !== 0 && Math.abs(q1) <= 20 && q2 !== 0 && q2 >= -4 && q2 <= 12) break; if (t === 399) return GEN_ALG[0].fn(); }
+      const A2 = [null, null, null]; A2[V2i(i)] = `(${exp(p1, q1)})°`; const S2 = [null, null, null]; S2[S2i(k)] = exp(p2, q2);
+      return build({ cat: 'alg', d: 2, nOpts: 4, prompt: `${stm(t1, t2)} بالمسلمة ${pick(POSTS)}. أوجد قيمة ${L('x')} ثم تحقّق من الضلع.`, extra: pairFor(t1, t2, a, { ang1: a.map(v => v + '°'), sides1: nums.map(String), ang2: A2, side2: S2 }), correct: L(String(x)), wrongs: wN(x, [x + 1, x - 1, Math.round(a[i] / p1), Math.round(nums[k] / p2), x + 2]), hint: 'استعمل الزاوية أو الضلع؛ يعطيان القيمة نفسها.', explain: `${L(exp(p1, q1) + ' = ' + a[i])} ⟸ ${L('x = ' + x)}؛ وللتحقق ${L(exp(p2, q2) + ' = ' + nums[k])}.` });
+    } },
+    { d: 2, w: 4, fn() {
+      for (let t = 0; t < 300; t++) {
+        const A = rnd(35, 80), B = rnd(35, 80), C = 180 - A - B, p = rnd(2, 6), x = rnd(5, 20), q = B - p * x;
+        if (C < 25 || q === 0 || Math.abs(q) > 20 || new Set([A, B, C]).size < 3) continue;
+        return build({ cat: 'alg', d: 2, nOpts: 4, prompt: `${L('△ABC ≅ △DEF')} بالنظرية AAS، و${L('m∠A = ' + A + '°')} و${L('m∠B = ' + B + '°')} و${L('m∠E = (' + exp(p, q) + ')°')}. أوجد ${L('m∠F')}.`, correct: D(C), wrongs: wD(C, [A, B, 180 - C, C + 10, C - 10]).filter(z => z !== D(C)), hint: 'الزوايا المتناظرة متساوية، ومجموع زوايا المثلث 180°.', explain: `${L('m∠F = m∠C = 180° − ' + A + '° − ' + B + '° = ' + C + '°')}.` });
+      }
+      throw new Error('alg4');
+    } },
+    { d: 3, w: 5, fn() {
+      let y, x, a, b, c, dd, m, n;
+      for (let t = 0; t < 500; t++) { y = rnd(2, 9); a = rnd(2, 15); b = rnd(-12, 12); m = a * y + b; x = rnd(2, 9); c = rnd(2, 6); dd = rnd(-5, 9); n = c * x + dd; if (b !== 0 && dd !== 0 && m >= 30 && m <= 150 && n >= 4 && x !== y) break; if (t === 499) return GEN_ALG[0].fn(); }
+      return build({ cat: 'alg', d: 3, nOpts: 4, prompt: `${L('△MHJ ≅ △PQJ')} بالمسلمة ASA، و${L('m∠M = (' + gl(a, b) + ')°')} و${L('m∠P = ' + m + '°')}، والضلع ${L('HJ = ' + n)} والضلع المناظر ${L('QJ = ' + exp(c, dd))}. أوجد قيمة ${L('x + y')}.`, correct: L(String(x + y)), wrongs: wN(x + y, [x, y, x * y, x + y + 1, x + y - 1, Math.abs(x - y)]), hint: 'أوجد y من الزاويتين ثم x من الضلعين.', explain: `${L(gl(a, b) + ' = ' + m)} ⟸ ${L('y = ' + y)}؛ ${L(exp(c, dd) + ' = ' + n)} ⟸ ${L('x = ' + x)}؛ إذن ${L('x + y = ' + (x + y))}.` });
+    } },
+    { d: 3, w: 4, fn() {
+      let p, r, q, s, x;
+      for (;;) { p = rnd(2, 8); r = rnd(1, 7); if (p === r) continue; q = rnd(-8, 8); x = rnd(2, 12); s = (p - r) * x + q; if (q !== 0 && s > 0 && p * x + q > 0 && p * x + q <= 170) break; }
+      return build({ cat: 'alg', d: 3, nOpts: 4, prompt: `${L('△ABC ≅ △DEF')} بالنظرية AAS، و${L('m∠B = (' + exp(p, q) + ')°')} و${L('m∠E = (' + exp(r, s) + ')°')}. أوجد قيمة ${L('x')} ثم قياس ${L('∠E')}.`, correct: D(p * x + q), wrongs: wD(p * x + q, [r * x + 5, x, p * x + q + 10, p * x + q - 10, 180 - (p * x + q)]).filter(z => z !== D(p * x + q)), hint: 'ساوِ بين المقدارين ثم عوّض.', explain: `${L(exp(p, q) + ' = ' + exp(r, s))} ⟸ ${L('x = ' + x)}؛ فقياس ${L('∠E')} = ${D(p * x + q)}.` });
+    } }
+  ];
+
+  const R = { G: 'معطى', MID: 'تعريف نقطة المنتصف', VERT: 'نظرية الزاويتين المتقابلتين بالرأس', REF: 'خاصية الانعكاس للتطابق', ALT: 'نظرية الزوايا الداخلية المتبادلة', RT: 'جميع الزوايا القائمة متطابقة', CPCT: 'العناصر المتناظرة في المثلثين المتطابقين متطابقة', SQ: 'أضلاع المربع متطابقة', EQ: 'أضلاع المثلث المتطابق الأضلاع متطابقة', SSS: 'مسلمة SSS', SAS: 'مسلمة SAS', ASA: 'مسلمة ASA', AAS: 'نظرية AAS', BIS: 'تعريف منصّف الزاوية' };
+  const WRONG_R = ['نظرية الزاوية الثالثة', 'خاصية التماثل للتطابق', 'تعريف المضلعات المتطابقة', 'خاصية التعدّي للتطابق', 'نظرية مجموع زوايا المثلث', 'مسلمة SSS', 'مسلمة SAS'];
+  const PT = [
+    { giv: 'QS تنصّف ∠PQR ، ∠PSQ ≅ ∠RSQ', prove: '△PQS ≅ △RQS', steps: [['∠PSQ ≅ ∠RSQ', R.G], ['QS تنصّف ∠PQR', R.G], ['∠PQS ≅ ∠RQS', R.BIS], ['QS ≅ QS', R.REF], ['△PQS ≅ △RQS', R.ASA]] },
+    { giv: '∠DAC ≅ ∠BEC ، DC ≅ BC', prove: '△ACD ≅ △ECB', steps: [['∠DAC ≅ ∠BEC', R.G], ['DC ≅ BC', R.G], ['∠C ≅ ∠C', R.REF], ['△ACD ≅ △ECB', R.AAS]] },
+    { giv: 'RQ ≅ ST ، RQ ∥ ST', prove: '△RUQ ≅ △TUS', steps: [['RQ ≅ ST', R.G], ['RQ ∥ ST', R.G], ['∠RQU ≅ ∠TSU', R.ALT], ['∠QRU ≅ ∠STU', R.ALT], ['△RUQ ≅ △TUS', R.ASA]] },
+    { giv: 'AB ∥ CD ، ∠CBD ≅ ∠BCA', prove: '△CAB ≅ △BDC', steps: [['AB ∥ CD', R.G], ['∠CBD ≅ ∠BCA', R.G], ['∠ABC ≅ ∠DCB', R.ALT], ['BC ≅ CB', R.REF], ['△CAB ≅ △BDC', R.ASA]] },
+    { giv: 'V منتصف WY ، XW ∥ UY', prove: '△UVY ≅ △XVW', steps: [['V منتصف WY', R.G], ['XW ∥ UY', R.G], ['VY ≅ VW', R.MID], ['∠UVY ≅ ∠XVW', R.VERT], ['∠UYV ≅ ∠XWV', R.ALT], ['△UVY ≅ △XVW', R.ASA]] },
+    { giv: '∠A و∠C قائمتان ، ∠ABE ≅ ∠CBD ، AE ≅ CD', prove: 'BE ≅ BD', steps: [['∠A و∠C قائمتان', R.G], ['∠A ≅ ∠C', R.RT], ['∠ABE ≅ ∠CBD', R.G], ['AE ≅ CD', R.G], ['△ABE ≅ △CBD', R.AAS], ['BE ≅ BD', R.CPCT]] },
+    { giv: 'CB ⊥ CD ، DE ⊥ CD ، AC ≅ AD', prove: '△BAC ≅ △EAD', steps: [['CB ⊥ CD ، DE ⊥ CD', R.G], ['∠BCA ≅ ∠EDA', R.RT], ['AC ≅ AD', R.G], ['∠BAC ≅ ∠EAD', R.VERT], ['△BAC ≅ △EAD', R.ASA]] },
+    { giv: 'CB ⊥ CD ، DE ⊥ CD ، AC ≅ AD', prove: 'CB ≅ DE', steps: [['CB ⊥ CD ، DE ⊥ CD', R.G], ['∠BCA ≅ ∠EDA', R.RT], ['AC ≅ AD', R.G], ['∠BAC ≅ ∠EAD', R.VERT], ['△BAC ≅ △EAD', R.ASA], ['CB ≅ DE', R.CPCT]] }
+  ];
+  const LETTERS = 'ABCDEFGHJKLMNPQRSTUVWXYZ'.split('');
+  function instPT() {
+    const t = pick(PT), text = [t.giv, t.prove, ...t.steps.map(s => s[0])].join(''), letters = [...new Set(text.match(/[A-Z]/g))], map = {};
+    if (Math.random() < 0.6) { const pool = shuffle(LETTERS); letters.forEach((c, i) => { map[c] = pool[i]; }); } else letters.forEach(c => { map[c] = c; });
+    const m = s => s.replace(/[A-Z]/g, c => map[c] || c);
+    return { giv: m(t.giv), prove: m(t.prove), steps: t.steps.map(s => [m(s[0]), s[1]]) };
+  }
+  const cellS = s => '<span>' + autoL(s) + '</span>';
+  const tbl = (steps, hide, badIdx, badR) => pf(steps.map((s, i) => [i === hide ? '<span>؟؟؟</span>' : cellS(s[0]), autoL(i === badIdx ? badR : s[1])]));
+  const headP = p => autoL(`المعطيات: ${p.giv}. المطلوب: ${p.prove}.`);
+  const allR = Object.values(R).concat(WRONG_R);
+  const GEN_PROOF = [
+    { d: 1, w: 4, fn() {
+      const p = instPT(), idx = rnd(0, p.steps.length - 2), s = p.steps[idx];
+      return build({ cat: 'proof', d: 1, nOpts: 4, prompt: `${headP(p)}<br>ما مبرّر الخطوة «${autoL(s[0])}»؟`, correct: s[1], wrongs: sample(allR.filter(x => x !== s[1]), 5), hint: 'فكّر: معطى، أم تعريف، أم نظرية؟', explain: `مبرّر الخطوة: ${s[1]}.` });
+    } },
+    { d: 1, w: 3, fn() {
+      const p = instPT(), last = p.steps[p.steps.length - 1];
+      if (![R.ASA, R.AAS].includes(last[1])) return GEN_PROOF[1].fn();
+      const c = last[1];
+      return build({ cat: 'proof', d: 1, nOpts: 4, prompt: `${headP(p)}<br>ما المسلمة أو النظرية التي تُثبت ${autoL(last[0])}؟`, correct: c, wrongs: [R.SSS, R.SAS, R.ASA, R.AAS].filter(x => x !== c), hint: 'عدّ الأضلاع والزوايا المتطابقة في الخطوات السابقة.', explain: `الخطوات السابقة تعطي زاويتين وضلعًا ${c === R.ASA ? 'محصورًا بينهما' : 'غير محصور'}، فنستعمل ${c}.` });
+    } },
+    { d: 2, w: 5, fn() {
+      const p = instPT(), cnt = {}; p.steps.forEach(s => { cnt[s[1]] = (cnt[s[1]] || 0) + 1; });
+      const el = p.steps.map((s, i) => i).filter(i => i < p.steps.length - 1 && p.steps[i][1] !== R.G && cnt[p.steps[i][1]] === 1);
+      if (!el.length) return GEN_PROOF[2].fn();
+      const h = pick(el), s = p.steps[h];
+      return build({ cat: 'proof', d: 2, nOpts: 4, prompt: `${headP(p)}<br>أكمل البرهان: ما العبارة الناقصة في الخطوة ${L(String(h + 1))}؟`, extra: tbl(p.steps, h), correct: autoL(s[0]), wrongs: p.steps.filter((q, i) => i !== h && q[0] !== s[0]).map(q => autoL(q[0])), hint: `المبرّر المكتوب هو «${s[1]}».`, explain: `العبارة التي مبرّرها «${s[1]}» هي ${autoL(s[0])}.` });
+    } },
+    { d: 2, w: 4, fn() {
+      const ex = { [R.REF]: 'ضلع مشترك بين المثلثين يطابق نفسه', [R.VERT]: 'زاويتان متقابلتان بالرأس', [R.MID]: 'نقطة المنتصف تقسم القطعة إلى قطعتين متطابقتين', [R.ALT]: 'مستقيمان متوازيان وقاطع', [R.RT]: 'زاويتان قائمتان' };
+      const key = pick(Object.keys(ex));
+      return build({ cat: 'proof', d: 2, nOpts: 4, prompt: `متى نستعمل المبرّر «${key}»؟`, correct: ex[key], wrongs: Object.values(ex).filter(x => x !== ex[key]).concat(['إذا نصّت المعطيات على تطابق ضلعين']), hint: 'تذكّر معنى المبرّر.', explain: `${key}: ${ex[key]}.` });
+    } },
+    { d: 3, w: 5, fn() {
+      const p = instPT();
+      if (p.steps.length < 5) return GEN_PROOF[4].fn();
+      const idx = rnd(0, p.steps.length - 1), bad = pick(WRONG_R.filter(x => x !== p.steps[idx][1]));
+      const others = sample(p.steps.map((s, i) => i).filter(i => i !== idx && p.steps[i][0] !== p.steps[idx][0]), 3).map(i => autoL(p.steps[i][0]));
+      return build({ cat: 'proof', d: 3, nOpts: 4, prompt: `${headP(p)}<br>في البرهان الآتي مبرّر واحد خاطئ. أي عبارة مبرّرها خاطئ؟`, extra: tbl(p.steps, -1, idx, bad), correct: autoL(p.steps[idx][0]), wrongs: others, hint: 'افحص مبرّر كل خطوة على حدة.', explain: `مبرّر ${autoL(p.steps[idx][0])} الصحيح هو «${p.steps[idx][1]}» وليس «${bad}».` });
+    } },
+    { d: 3, w: 3, fn() {
+      const p = instPT(), last = p.steps[p.steps.length - 1];
+      if (![R.ASA, R.AAS].includes(last[1])) return GEN_PROOF[5].fn();
+      const asa = last[1] === R.ASA;
+      return build({ cat: 'proof', d: 3, nOpts: 4, prompt: `${headP(p)}<br>أي مسلمة أو نظرية تُستعمل في الخطوة الأخيرة لهذا البرهان؟`, extra: tbl(p.steps.slice(0, -1).concat([[p.prove, '؟؟؟']]), -1), correct: last[1], wrongs: [R.SSS, R.SAS, asa ? R.AAS : R.ASA], hint: 'انظر أين يقع الضلع المتطابق بالنسبة إلى الزاويتين.', explain: `الزاويتان والضلع في الخطوات السابقة تعطي ${last[1]}.` });
+    } }
+  ];
+
+  const RE = [
+    [1, 'إذا تطابقت الزوايا الثلاث المتناظرة لمثلثين فإن المثلثين متطابقان', 1, 'قد يكون أحدهما نسخة مكبّرة من الآخر.'],
+    [1, 'إذا طابقت زاويتان والضلع المحصور بينهما في مثلث نظائرها في آخر فإن المثلثين متطابقان', 0, 'هذه المسلمة ASA.'],
+    [1, 'إذا تطابقت زاويتان فقط في مثلثين فإن المثلثين متطابقان', 1, 'قد يختلف حجماهما، ويلزم ضلع متناظر.'],
+    [1, 'إذا طابقت زاويتان وضلع غير محصور بينهما في مثلث نظائرها في آخر فإن المثلثين متطابقان', 0, 'هذه النظرية AAS.'],
+    [2, 'إذا تطابق ضلعان وزاوية غير محصورة بينهما في مثلثين فإن المثلثين متطابقان', 1, 'حالة SSA لا تكفي وحدها.'],
+    [2, 'إذا طابقت زاويتان وأي ضلع متناظر في مثلثين فإن المثلثين متطابقان', 0, 'يتحقق ASA أو AAS بحسب موقع الضلع.'],
+    [2, 'في مثلثين متطابقين تتطابق الزوايا المتناظرة', 0, 'هذا من تعريف التطابق.'],
+    [2, 'مثلثان متطابقان بالنظرية AAS فإن زاويتيهما الثالثتين متطابقتان', 0, 'العناصر المتناظرة في المثلثين المتطابقين متطابقة.'],
+    [2, 'مثلثان قائمان تطابقت فيهما زاوية حادة والوتر فإن المثلثين متطابقان', 0, 'زاويتان وضلع غير محصور، فتتحقق AAS.'],
+    [3, 'مثلثان قائمان وضلع في أحدهما يطابق ضلعًا في الآخر فإن المثلثين متطابقان', 1, 'قد يكون الضلع ساقًا في أحدهما ووترًا في الآخر.'],
+    [3, 'مثلثان فيهما زاويتان متناظرتان متطابقتان، وضلعان غير متناظرين متطابقان، فإنهما متطابقان', 1, 'يلزم أن يكون الضلع متناظرًا مع الزاويتين.'],
+    [3, 'مثلثان فيهما زاويتان متناظرتان متطابقتان وطول ضلع في الأول يساوي مثلي طول الضلع المناظر في الثاني فإنهما متطابقان', 2, 'نسبة الأضلاع 2:1 فهما غير متطابقين.'],
+    [3, 'إذا طابقت زاويتان وضلع مشترك بين مثلثين فإن المثلثين متطابقان', 0, 'الضلع المشترك يطابق نفسه فيتحقق ASA أو AAS.'],
+    [3, 'مثلثان متطابقان فيهما زاويتان متناظرتان متطابقتان وقياس الثالثة في الأول يختلف عن الثانية', 2, 'تتطابق الزوايا الثالثة أيضًا في المثلثين المتطابقين.']
+  ];
+  const ANS3 = ['دائمًا', 'أحيانًا', 'أبدًا'];
+  const GEN_REASON = [1, 2, 3].map(dd => ({ d: dd, w: 4, fn() {
+    const it = pick(RE.filter(x => x[0] === dd));
+    return build({ cat: 'reason', d: dd, nOpts: 3, prompt: `حدّد ما إذا كانت العبارة صحيحة دائمًا أو أحيانًا أو أبدًا: «${autoL(it[1])}»`, correct: ANS3[it[2]], wrongs: ANS3.filter((x, i) => i !== it[2]), hint: 'ابحث عن مثال مضاد أو عن المسلمة المناسبة.', explain: autoL(it[3]) });
+  } }));
+
+  const apRiver = () => ({ n: rnd(5, 40) });
+  const GEN_APPLY = [
+    { d: 1, w: 4, fn() {
+      const n = rnd(5, 40), unit = pick(['ft', 'm']), d = rnd(1, 3);
+      return build({ cat: 'apply', d: 1, nOpts: 4, prompt: `أراد أكرم قياس المسافة ${L('CB')} بين نقطتين على ضفتي نهر، فعيّن نقطتين ${L('A')} و${L('D')} بحيث ${L('CB ⊥ CD')} و${L('DE ⊥ CD')} و${L('A')} منتصف ${L('CD')}، وتقع ${L('B, A, E')} على استقامة واحدة. إذا كان ${L('DE = ' + n + ' ' + unit)} فما طول ${L('CB')}؟`, correct: L(n + ' ' + unit), wrongs: [L((n * 2) + ' ' + unit), L((n + 5) + ' ' + unit), L((n - 2) + ' ' + unit), L(Math.round(n / 2) + ' ' + unit), L((n + 10) + ' ' + unit), L((n * 3) + ' ' + unit)], hint: 'المثلثان BAC و EAD متطابقان.', explain: `△BAC ≅ △EAD بالمسلمة ASA، فالضلعان المتناظران ${L('CB')} و${L('DE')} متطابقان، وطول ${L('CB')} = ${L(n + ' ' + unit)}.` });
+    } },
+    { d: 1, w: 3, fn() {
+      return build({ cat: 'apply', d: 1, nOpts: 4, prompt: `في مسألة قياس عرض النهر: ${L('CB ⊥ CD')} و${L('DE ⊥ CD')} و${L('AC ≅ AD')} وتقع ${L('B, A, E')} على استقامة واحدة. ما المسلمة التي تثبت أن ${L('△BAC ≅ △EAD')}؟`, correct: 'ASA', wrongs: ['SSS', 'SAS', 'AAS'], hint: 'زاويتان قائمتان وضلع بينهما، والزاويتان عند A متقابلتان بالرأس.', explain: 'الزاويتان القائمتان عند C وD متطابقتان، والزاويتان عند A متقابلتان بالرأس، والضلع AC محصور بين زاويتين، فتتحقق ASA.' });
+    } },
+    { d: 2, w: 4, fn() {
+      const reasons = ['نظرية الزاويتين المتقابلتين بالرأس', 'جميع الزوايا القائمة متطابقة', 'تعريف نقطة المنتصف', 'خاصية الانعكاس للتطابق'];
+      const q = pick([[`${L('∠BAC ≅ ∠EAD')}`, 0], [`${L('∠BCA ≅ ∠EDA')}`, 1], [`${L('AC ≅ AD')}`, 2]]);
+      return build({ cat: 'apply', d: 2, nOpts: 4, prompt: `في مسألة قياس عرض النهر (${L('CB ⊥ CD')} و${L('DE ⊥ CD')} و${L('A')} منتصف ${L('CD')}): ما مبرّر ${q[0]}؟`, correct: reasons[q[1]], wrongs: reasons.filter((x, i) => i !== q[1]), hint: 'انظر إلى موقع الزاويتين أو الضلعين في الشكل.', explain: `المبرّر: ${reasons[q[1]]}.` });
+    } },
+    { d: 2, w: 4, fn() {
+      const ac = rnd(5, 15) * 20, dc = rnd(3, 9) * 10, de = dc + rnd(2, 8) * 10, ask = pick(['AB', 'BE']);
+      const ans = ask === 'AB' ? dc : de;
+      return build({ cat: 'apply', d: 2, nOpts: 4, prompt: `يريد مسّاح إيجاد المسافة ${L('AB')} عبر نهر. وضع وتدًا عند ${L('A')} ووتدًا عند ${L('B')} على ضفتين، ثم عيّن ${L('C')} بحيث ${L('CA ⊥ AB')}، و${L('E')} منتصف ${L('CA')}، وعيّن ${L('D')} بحيث ${L('CD ⊥ CA')} وتقع ${L('D, E, B')} على استقامة واحدة. إذا كان ${L('AC = ' + ac + ' m')} و${L('DC = ' + dc + ' m')} و${L('DE = ' + de + ' m')} فما طول ${L(ask)}؟`, correct: L(ans + ' m'), wrongs: wN(ans, [ac, ac / 2, dc, de, ans + 20]).map(v => v).filter(v => v !== L(ans + ' m')).map(v => v.replace('⁩', ' m⁩')), hint: 'المثلثان ABE و CDE متطابقان بالمسلمة ASA.', explain: `△ABE ≅ △CDE، فالضلع ${L('AB')} يطابق ${L('CD')} (${L(dc + ' m')}) والضلع ${L('BE')} يطابق ${L('DE')} (${L(de + ' m')}).` });
+    } },
+    { d: 3, w: 4, fn() {
+      let ac, dc, de; do { ac = rnd(5, 15) * 20; dc = rnd(3, 9) * 10; de = dc + rnd(2, 8) * 10; } while (dc === ac / 2 || de === ac / 2 || dc === ac || de === ac); const ask = pick(['AE', 'EC']);
+      return build({ cat: 'apply', d: 3, nOpts: 4, prompt: `في مسألة الجسر: ${L('CA ⊥ AB')} و${L('CD ⊥ CA')} و${L('E')} منتصف ${L('CA')} وتقع ${L('D, E, B')} على استقامة واحدة، و${L('AC = ' + ac + ' m')} و${L('DC = ' + dc + ' m')} و${L('DE = ' + de + ' m')}. ما طول ${L(ask)}؟`, correct: L(ac / 2 + ' m'), wrongs: [L(ac + ' m'), L(dc + ' m'), L(de + ' m')], hint: 'نقطة المنتصف تقسم القطعة إلى قطعتين متطابقتين.', explain: `${L('E')} منتصف ${L('CA')} فكل من ${L('AE')} و${L('EC')} يساوي نصف ${L(ac + ' m')} أي ${L(ac / 2 + ' m')}.` });
+    } },
+    { d: 3, w: 4, fn() {
+      const dc = rnd(3, 9) * 10, de = dc + rnd(2, 8) * 10, ask = pick([['AB', 'CD', dc], ['BE', 'DE', de]]);
+      const ps = ['ASA', 'AAS', 'SAS', 'SSS'];
+      return build({ cat: 'apply', d: 3, nOpts: 4, prompt: `${L('CA ⊥ AB')} و${L('CD ⊥ CA')} و${L('E')} منتصف ${L('CA')} وتقع ${L('D, E, B')} على استقامة واحدة. أثبتنا أن ${L('△ABE ≅ △CDE')}، و${L('DC = ' + dc + ' m')} و${L('DE = ' + de + ' m')}. ما القطعة المساوية لـ ${L(ask[0])}؟ ومن أي مسلمة؟`, correct: `${L(ask[1])} بالمسلمة ASA`, wrongs: [`${L(ask[1])} بالنظرية AAS`, `${L(ask[0] === 'AB' ? 'DE' : 'DC')} بالمسلمة ASA`, `${L(ask[0] === 'AB' ? 'DE' : 'DC')} بالمسلمة SAS`], hint: 'اربط الأضلاع المتناظرة في المثلثين.', explain: `الضلع ${L(ask[0])} يناظر ${L(ask[1])}، والتطابق بالمسلمة ASA (زاويتان قائمتان والزاويتان المتقابلتان بالرأس وضلع محصور بينهما).` });
+    } }
+  ];
+
+  const MIS = [
+    [1, 'تطابق ثلاث زوايا متناظرة يكفي لإثبات تطابق مثلثين (AAA)', 'AAA لا تكفي؛ قد يكون أحد المثلثين نسخة مكبّرة من الآخر', ['لا خطأ في قوله', 'AAA تكفي إذا كانت الزوايا حادة', 'يلزم ضلع واحد فقط من غير زوايا']],
+    [1, 'يكفي تطابق زاويتين فقط لإثبات التطابق', 'يلزم أيضًا ضلع متناظر', ['لا خطأ في قوله', 'يلزم زاويتان إضافيتان', 'يلزم محيطان متساويان']],
+    [1, 'ضلعان وزاوية غير محصورة (SSA) تكفي لإثبات التطابق', 'SSA لا تكفي لإثبات التطابق', ['لا خطأ في قوله', 'SSA تكفي إذا كانت الزاوية قائمة دائمًا', 'يلزم ثلاثة أضلاع فقط']],
+    [2, 'في AAS يكون الضلع محصورًا بين الزاويتين', 'في AAS الضلع غير محصور بين الزاويتين، أما المحصور فهو ASA', ['لا خطأ في قوله', 'في AAS يكون الضلع مشتركًا فقط', 'AAS تتطلب ثلاث زوايا']],
+    [2, 'كتب طالب ∠C ≅ ∠C مبرّرًا بنظرية الزاويتين المتقابلتين بالرأس', 'المبرّر هو خاصية الانعكاس لأن الزاوية مشتركة', ['لا خطأ في قوله', 'المبرّر هو تعريف نقطة المنتصف', 'المبرّر هو نظرية الزاوية الثالثة']],
+    [3, 'AAS مسلمة لا تحتاج إلى برهان', 'AAS نظرية تُبرهن باستعمال نظرية الزاوية الثالثة ثم ASA', ['لا خطأ في قوله', 'AAS تُبرهن بـ SSS', 'AAS لا تُستعمل في البراهين']],
+    [3, 'بما أن ∠B ≅ ∠E و ∠C ≅ ∠F و AB ≅ DE فإن المثلثين متطابقان بالمسلمة ASA', 'الضلع AB غير محصور بين ∠B و ∠C، فالمسلمة المناسبة AAS لا ASA', ['لا خطأ في قوله', 'AB محصور بين ∠B و∠C', 'يلزم أن يكون AB ≅ EF']],
+    [3, 'المثلثان متطابقان لأنهما يشتركان في ضلع فقط', 'الضلع المشترك وحده لا يكفي؛ يلزم زاويتان متطابقتان معه', ['لا خطأ في قوله', 'الضلع المشترك يكفي لإثبات SSS', 'يلزم ضلعان مشتركان']]
+  ];
+  const GEN_ERR = [1, 2, 3].map(dd => ({ d: dd, w: 4, fn() { const it = pick(MIS.filter(x => x[0] === dd)); return build({ cat: 'error', d: dd, nOpts: 4, prompt: `قال طالب: «${autoL(it[1])}»<br>ما الخطأ في كلامه؟`, correct: it[2], wrongs: it[3], hint: 'راجع شرط كل طريقة.', explain: it[2] + '.' }); } }));
+  GEN_ERR.push({ d: 2, w: 5, fn() {
+    const [t1, t2] = T2P(), s = rnd(0, 2), s1 = (s + 1) % 3, [a, b] = shuffle(['أحمد', 'خالد']);
+    const facts = [cag(t1, t2, s), cag(t1, t2, s1), csd(t1, t2, s1)], tk = [0, 0, 0], arcs = [0, 0, 0]; tk[s1] = 1; arcs[s] = 1; arcs[s1] = 2;
+    return build({ cat: 'error', d: 2, nOpts: 4, prompt: `المعطيات: ${facts.join('، ')}. قال ${a}: ${stm(t1, t2)} بحسب ASA. فاعترض ${b} وقال: بل بحسب AAS. أيهما صحيح؟`, extra: figFor(t1, t2, tk, arcs), correct: `${b}؛ لأن الضلع ${sdL(t1[s1], t1[(s1 + 1) % 3])} غير محصور بين الزاويتين`, wrongs: [`${a}؛ لأن زاويتين وضلعًا تعني ASA دائمًا`, 'كلاهما صحيح', `${b}؛ لأن AAS تتطلب ثلاث زوايا`], hint: 'هل الضلع بين رأسي الزاويتين؟', explain: `الضلع ${sdL(t1[s1], t1[(s1 + 1) % 3])} يمرّ بالرأس الثالث، فالمسلمة AAS.` });
+  } });
+  GEN_ERR.push({ d: 3, w: 5, fn() {
+    for (let t = 0; t < 300; t++) {
+      const x = rnd(3, 15), p = rnd(2, 8), q = rnd(2, 9), r = p * x + q;
+      if (r < 10 || r > 140) continue;
+      return build({ cat: 'error', d: 3, nOpts: 4, prompt: `${L('△ABC ≅ △DEF')} و${L('m∠A = ' + r + '°')} و${L('m∠D = (' + exp(p, q) + ')°')}. ساوى طالب بين الزاويتين فكتب ${L(exp(p, q) + ' = ' + r)} ثم كتب ${L(p + 'x = ' + (r + q))}. ما الخطأ؟`, correct: `جمع ${L(String(q))} بدل طرحه من الطرفين`, wrongs: ['لا خطأ في حله', `قسم على ${L(String(p))} قبل الطرح`, `كان عليه مساواة ${L('∠D')} بـ ${L('∠B')}`], hint: `الصحيح ${L(p + 'x = ' + (r - q))}.`, explain: `يجب طرح ${L(String(q))} فتصبح ${L(p + 'x = ' + (r - q))} و${L('x = ' + x)}.` });
+    }
+    throw new Error('err');
+  } });
+
+  const TERMS = [['included side', 'الضلع المحصور'], ['theorem', 'النظرية'], ['postulate', 'المسلمة'], ['midpoint', 'نقطة المنتصف'], ['angle bisector', 'منصف الزاوية']];
+  const CONCEPTS = [
+    { d: 1, q: 'ماذا تعني الرموز ASA؟', c: 'زاويتان والضلع المحصور بينهما', w: ['زاويتان وضلع غير محصور', 'ضلعان وزاوية بينهما', 'ثلاثة أضلاع'], h: 'A زاوية و S ضلع.', e: 'زاوية، ضلع، زاوية: الضلع بين الزاويتين.' },
+    { d: 1, q: 'ماذا تعني الرموز AAS؟', c: 'زاويتان وضلع غير محصور بينهما', w: ['زاويتان والضلع المحصور بينهما', 'ثلاث زوايا', 'ضلعان وزاوية'], h: 'الضلع ليس بين الزاويتين.', e: 'زاويتان وضلع غير محصور.' },
+    { d: 1, q: 'ما <b>الضلع المحصور</b> بين زاويتين في مثلث؟', c: 'الضلع الواقع بين رأسي الزاويتين', w: ['أطول ضلع', 'الضلع المقابل لإحدى الزاويتين فقط', 'أي ضلع في المثلث'], h: 'طرفاه رأسا الزاويتين.', e: 'الضلع المحصور يصل بين رأسي الزاويتين.' },
+    { d: 1, q: 'أيّ مما يأتي <b>لا</b> يكفي لإثبات تطابق مثلثين؟', c: 'AAA', w: ['SSS', 'ASA', 'AAS'], h: 'تحدّد الشكل لا الحجم.', e: 'ثلاث زوايا لا تحدد الحجم.' },
+    { d: 2, q: 'لماذا يُسمّى AAS نظرية وليس مسلمة؟', c: 'لأنه يمكن إثباته باستعمال نظرية الزاوية الثالثة', w: ['لأنه غير صحيح دائمًا', 'لأنه لا يحتاج إلى مثلثين', 'لأنه يستعمل ثلاثة أضلاع'], h: 'تتطابق الزاوية الثالثة.', e: 'تطابق زاويتين يعني تطابق الثالثة فنحصل على ASA.' },
+    { d: 2, q: 'لماذا لا تُستعمل حالة SSA لإثبات تطابق مثلثين؟', c: 'لأن ضلعين وزاوية غير محصورة لا تحدّدان المثلث بصورة وحيدة', w: ['لأنها تحدد مثلثين متطابقين دائمًا', 'لأن الزاوية يجب أن تكون قائمة', 'لأن الأضلاع لا تُستعمل في الإثبات'], h: 'مثال مضاد.', e: 'قد ينتج مثلثان مختلفان بالمعطيات نفسها.' },
+    { d: 2, q: 'لإنشاء مثلث يطابق △ABC بالمسلمة ASA، ما الخطوة الأولى؟', c: 'رسم مستقيم وتعيين X ثم إنشاء XZ ≅ AC', w: ['رسم ثلاث زوايا', 'رسم قوس من X فقط', 'قياس الزوايا بالمنقلة'], h: 'الضلع المحصور أولًا.', e: 'ننشئ الضلع المحصور XZ ≅ AC ثم زاويتين عند طرفيه.' },
+    { d: 2, q: 'بعد إنشاء XZ ≅ AC في إنشاء ASA، ماذا نفعل؟', c: 'ننشئ عند X زاوية ≅ ∠A وعند Z زاوية ≅ ∠C', w: ['ننشئ قوسين فقط', 'ننشئ زاويتين عند X فقط', 'نقيس الضلع AB'], h: 'الزاويتان عند طرفي الضلع.', e: 'تقاطع ضلعي الزاويتين هو الرأس Y.' },
+    { d: 2, q: 'ما فائدة المثلثات المتطابقة في الحياة؟', c: 'قياس مسافات يصعب قياسها مباشرة مثل عرض نهر', w: ['تلوين المثلثات', 'حساب الحجوم فقط', 'رسم المنحنيات'], h: 'مثال النهر والجسر.', e: 'نقيس ضلعًا مناظرًا يسهل قياسه.' },
+    { d: 2, q: 'ما رمز المسلمة التي تحتاج إلى ضلع <b>محصور</b> بين زاويتين؟', c: 'ASA', w: ['AAS', 'SSS', 'AAA'], h: 'الضلع بين الزاويتين.', e: 'ASA.' },
+    { d: 3, q: 'كيف نثبت تطابق زاويتين متقابلتين بالرأس عند تقاطع قطعتين؟', c: 'بنظرية الزاويتين المتقابلتين بالرأس', w: ['بخاصية التماثل', 'بتعريف نقطة المنتصف', 'بنظرية الزاوية الثالثة'], h: 'تتقابلان عند نقطة التقاطع.', e: 'الزاويتان المتقابلتان بالرأس متطابقتان.' },
+    { d: 3, q: 'مثلثان فيهما زاويتان متناظرتان متطابقتان. أي معلومة تكفي لإثبات التطابق؟', c: 'أي ضلع متناظر مطابق', w: ['زاوية ثالثة متطابقة', 'تساوي المحيطين', 'تساوي المساحتين'], h: 'ASA أو AAS.', e: 'أي ضلع متناظر مع الزاويتين يعطي ASA أو AAS.' },
+    { d: 3, q: 'ما الطرائق الأربع لإثبات تطابق المثلثات في الفصل؟', c: 'SSS و SAS و ASA و AAS', w: ['SSS و AAA و SSA', 'SAS و AAA و SSA', 'SSA و ASA و AAA'], h: 'ملخص المفاهيم.', e: 'أما AAA و SSA فلا تكفيان.' },
+    { d: 3, q: 'الزاويتان ∠B و∠E متطابقتان في المثلث ABC وDEF، وفي AAS ما شكل الإثبات المتوقع؟', c: 'نثبت زاويتين وضلعًا غير محصور بينهما', w: ['نثبت ثلاثة أضلاع', 'نثبت ضلعين وزاوية بينهما', 'نثبت ثلاث زوايا'], h: 'AAS.', e: 'زاويتان وضلع غير محصور.' }
+  ];
+  const GEN_CONCEPTS = CONCEPTS.map(c => ({ d: c.d, fn: () => build({ cat: 'concepts', d: c.d, prompt: autoL(c.q), correct: c.c, wrongs: c.w, hint: c.h, explain: c.e }) }));
+  GEN_CONCEPTS.push({ d: 1, w: 3, fn() {
+    const t = pick(TERMS), toAr = Math.random() < 0.5, others = sample(TERMS.filter(x => x !== t), 3);
+    return build({ cat: 'concepts', d: 1, nOpts: 4, prompt: toAr ? `ما الترجمة العربية للمصطلح ${L(t[0])}؟` : `ما المصطلح الإنجليزي لـ «${t[1]}»؟`, correct: toAr ? t[1] : L(t[0]), wrongs: others.map(x => (toAr ? x[1] : L(x[0]))), hint: 'من مفردات الدرس.', explain: `${L(t[0])} = ${t[1]}.` });
+  } });
+
+  const GENS = { post: GEN_POST, incl: GEN_INCL, alg: GEN_ALG, proof: GEN_PROOF, apply: GEN_APPLY, reason: GEN_REASON, error: GEN_ERR, concepts: GEN_CONCEPTS };
+  const LEVEL_W = { weak: { 1: 1 }, good: { 1: 3, 2: 2 }, very_good: { 1: 1, 2: 2, 3: 2 }, excellent: { 2: 1, 3: 3 }, custom: { 1: 1, 2: 1, 3: 1 } };
+  function makeQuestion(cat, level) {
+    const w = LEVEL_W[level] || LEVEL_W.custom;
+    let pool = GENS[cat].filter(g => w[g.d]);
+    if (!pool.length) pool = GENS[cat];
+    const weights = pool.map(g => (w[g.d] || 1) * (g.w || 1)), tot = weights.reduce((a, b) => a + b, 0);
+    let r = Math.random() * tot, g = pool[0];
+    for (let i = 0; i < pool.length; i++) { r -= weights[i]; if (r <= 0) { g = pool[i]; break; } }
+    const q = g.fn();
+    q.options = q.options.map(autoL); q.hint = autoL(q.hint); q.explain = autoL(q.explain);
+    return q;
+  }
+  const LEVELS = { weak: { n: 5, t: 0 }, good: { n: 10, t: 25 }, very_good: { n: 15, t: 20 }, excellent: { n: 20, t: 15 } };
+  let mode = 'post', level = 'weak', customTimed = false;
+  const selectedCats = new Set(Object.keys(CAT));
+  let questions = [], idx = 0, score = 0, answers = [], answered = false, hintUsed = false;
+  let perQ = 0, tInterval = null, tEnd = 0, tRemain = 0, tPaused = false;
+  const $ = id => document.getElementById(id);
+
+  function showToast(msg, type) {
+    const t = $('toast'); t.textContent = msg; t.className = 'toast show toast-' + type;
+    clearTimeout(showToast._t); showToast._t = setTimeout(() => t.className = 'toast', 1500);
+  }
+
+  function buildCats() {
+    $('cats-container').innerHTML = '';
+    Object.keys(CAT).forEach(k => {
+      const b = document.createElement('button');
+      b.className = 'cat-btn' + (selectedCats.has(k) ? ' active' : '');
+      b.textContent = CAT[k].icon + ' ' + CAT[k].name;
+      b.onclick = () => {
+        if (selectedCats.has(k)) { if (selectedCats.size === 1) return showToast('اختر قسمًا واحدًا على الأقل', 'error'); selectedCats.delete(k); }
+        else selectedCats.add(k);
+        b.classList.toggle('active', selectedCats.has(k));
+      };
+      $('cats-container').appendChild(b);
+    });
+  }
+  function setMode(m, el) {
+    mode = m;
+    document.querySelectorAll('#mode-grid .mode-btn').forEach(b => b.classList.remove('active'));
+    el.classList.add('active');
+    $('cats-wrapper').style.display = m === 'mixed' ? 'block' : 'none';
+  }
+  function selectLevel(l, el) {
+    level = l;
+    document.querySelectorAll('.level-card').forEach(c => c.classList.remove('active'));
+    el.classList.add('active');
+    $('custom-options').style.display = l === 'custom' ? 'block' : 'none';
+  }
+  function setCustomTimeMode(on) {
+    customTimed = on;
+    $('custom-time-yes').classList.toggle('active', on);
+    $('custom-time-no').classList.toggle('active', !on);
+    $('custom-time-input-wrapper').style.display = on ? 'block' : 'none';
+  }
+
+  function generateSet(n, cats, lvl) {
+    const order = [];
+    const bag = shuffle(cats);
+    for (let i = 0; i < n; i++) order.push(bag[i % bag.length]);
+    const seen = new Set(), out = [];
+    shuffle(order).forEach(cat => {
+      let q = null;
+      for (let tries = 0; tries < 40; tries++) {
+        try { q = makeQuestion(cat, lvl); } catch (e) { q = null; continue; }
+        const key = q.prompt + '|' + (q.seq || '') + '|' + q.extra + '|' + q.options[q.correct];
+        if (!seen.has(key)) { seen.add(key); break; }
+      }
+      if (q) out.push(q);
+    });
+    return out;
+  }
+
+  function startQuiz() {
+    let n, t;
+    if (level === 'custom') {
+      n = Math.max(1, Math.min(60, parseInt($('custom-count').value) || 10));
+      t = customTimed ? Math.max(1, Math.min(120, parseInt($('custom-time-seconds').value) || 20)) : 0;
+    } else { n = LEVELS[level].n; t = LEVELS[level].t; }
+    const cats = mode === 'mixed' ? [...selectedCats] : [mode];
+    questions = generateSet(n, cats, level);
+    perQ = t; idx = 0; score = 0; answers = [];
+    $('setup-box').style.display = 'none';
+    $('result-box').style.display = 'none';
+    $('quiz-box').style.display = 'block';
+    $('total-q').textContent = digitsAr(questions.length);
+    $('timer-container').style.display = perQ ? 'block' : 'none';
+    $('progress-dots').innerHTML = questions.map(() => '<div class="dot"></div>').join('');
+    window.scrollTo(0, 0);
+    showQuestion();
+  }
+
+  function stopTimer() { clearInterval(tInterval); tInterval = null; }
+  function runTimer() {
+    stopTimer(); tEnd = Date.now() + tRemain;
+    tInterval = setInterval(() => {
+      const left = tEnd - Date.now();
+      $('timer-bar').style.width = Math.max(0, left / (perQ * 1000) * 100) + '%';
+      $('timer-bar').style.background = left < perQ * 1000 * 0.25 ? 'var(--danger)' : 'var(--primary)';
+      if (left <= 0) { stopTimer(); choose(-1); }
+    }, 100);
+  }
+
+  function showQuestion() {
+    answered = false; hintUsed = false;
+    const q = questions[idx];
+    $('current-q').textContent = digitsAr(idx + 1);
+    $('score-text').textContent = digitsAr(score);
+    [...$('progress-dots').children].forEach((d, i) => {
+      d.className = 'dot' + (i === idx ? ' cur' : answers[i] ? (answers[i].ok ? ' ok' : ' bad') : '');
+    });
+    $('cat-tag').textContent = CAT[q.cat].icon + ' ' + CAT[q.cat].name;
+    $('diff-tag').textContent = DIFF_NAME[q.d];
+    $('question-text').innerHTML = q.prompt;
+    let extra = '';
+    if (q.seq) extra += `<div class="seq-box${q.seqWords ? ' words' : ''}">${q.seq}</div>`;
+    extra += q.extra;
+    $('question-extra').innerHTML = extra;
+
+    const box = $('options-container'); box.innerHTML = '';
+    const long = q.options.some(o => o.length > 14);
+    box.className = 'options-grid' + (long ? ' text-options' : '');
+    q.options.forEach((o, i) => {
+      const b = document.createElement('button');
+      b.className = 'option-btn' + (long ? ' option-text' : '');
+      b.textContent = o; b.onclick = () => choose(i);
+      box.appendChild(b);
+    });
+    const hb = $('hint-btn');
+    hb.style.display = ($('hints-on').checked && q.hint) ? 'block' : 'none';
+    hb.disabled = false; hb.parentElement.style.display = hb.style.display;
+    $('hint-box').style.display = 'none';
+    $('feedback').style.display = 'none';
+    $('next-btn').style.display = 'none';
+
+    if (perQ) {
+      tRemain = perQ * 1000; $('timer-bar').style.width = '100%'; $('timer-bar').style.background = 'var(--primary)';
+      if (!isInfoOpen()) runTimer(); else tPaused = true;
+    }
+  }
+
+  function showHint() {
+    const q = questions[idx]; if (answered) return;
+    hintUsed = true; $('hint-box').innerHTML = '💡 ' + esc(q.hint); $('hint-box').style.display = 'block';
+    $('hint-btn').disabled = true;
+  }
+
+  function choose(i) {
+    if (answered) return; answered = true; stopTimer();
+    const q = questions[idx], ok = i === q.correct, timeout = i === -1;
+    if (ok) score++;
+    answers[idx] = { q, chosen: i, ok, hint: hintUsed, timeout };
+    [...$('options-container').children].forEach((b, k) => {
+      b.disabled = true;
+      if (k === q.correct) b.classList.add('correct');
+      else if (k === i) b.classList.add('wrong');
+      else b.classList.add('dim');
+    });
+    $('hint-btn').disabled = true;
+    $('score-text').textContent = digitsAr(score);
+    $('progress-dots').children[idx].className = 'dot ' + (ok ? 'ok' : 'bad');
+    const fb = $('feedback');
+    fb.className = 'feedback ' + (ok ? 'ok' : 'bad');
+    fb.innerHTML = `<b class="verdict">${ok ? '✅ إجابة صحيحة' : timeout ? '⏰ انتهى الوقت' : '❌ إجابة غير صحيحة'}</b>` +
+      (ok ? '' : `الإجابة الصحيحة: <b>${esc(q.options[q.correct])}</b><br>`) + q.explain;
+    fb.style.display = 'block';
+    const nb = $('next-btn'); nb.textContent = idx === questions.length - 1 ? 'عرض النتيجة 🏆' : 'السؤال التالي ⬅'; nb.style.display = 'block';
+    fb.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  function nextQuestion() {
+    if (!answered) return;
+    if (idx >= questions.length - 1) return showResult();
+    idx++; showQuestion(); window.scrollTo(0, 0);
+  }
+
+  function showResult() {
+    stopTimer();
+    $('quiz-box').style.display = 'none'; $('result-box').style.display = 'block';
+    const total = questions.length, pct = Math.round(score / total * 100);
+    $('final-percentage').textContent = digitsAr(pct) + '٪';
+    let badge, fb;
+    if (pct >= 90) { badge = LESSON.badges[0]; fb = LESSON.fbs[0]; }
+    else if (pct >= 75) { badge = LESSON.badges[1]; fb = LESSON.fbs[1]; }
+    else if (pct >= 50) { badge = LESSON.badges[2]; fb = LESSON.fbs[2]; }
+    else { badge = LESSON.badges[3]; fb = LESSON.fbs[3]; }
+    $('level-badge').textContent = badge; $('feedback-text').textContent = fb;
+    const hints = answers.filter(a => a && a.hint).length;
+    $('stat-row').innerHTML = `<div class="stat"><b style="color:var(--success)">${digitsAr(score)}</b><span>صحيحة</span></div>` +
+      `<div class="stat"><b style="color:var(--danger)">${digitsAr(total - score)}</b><span>خاطئة</span></div>` +
+      `<div class="stat"><b>${digitsAr(hints)}</b><span>تلميحات مستخدمة</span></div>`;
+    const by = {}; answers.forEach(a => { if (!a) return; const c = a.q.cat; by[c] = by[c] || { t: 0, ok: 0 }; by[c].t++; if (a.ok) by[c].ok++; });
+    const keys = Object.keys(by);
+    $('cat-bars').innerHTML = keys.length > 1 ? '<div class="section-title">الأداء حسب القسم</div>' + keys.map(k => {
+      const p = Math.round(by[k].ok / by[k].t * 100);
+      return `<div class="cat-bar-row"><span class="nm">${CAT[k].icon} ${CAT[k].name}</span><span class="bar"><i style="width:${p}%"></i></span><span class="pc">${digitsAr(by[k].ok)}/${digitsAr(by[k].t)}</span></div>`;
+    }).join('') : '';
+    const wrong = answers.filter(a => a && !a.ok);
+    $('review').innerHTML = wrong.length ? '<h3>🔎 راجع أخطاءك</h3>' + wrong.map(a => {
+      const q = a.q;
+      return `<div class="rev-item"><div class="rq">${q.prompt}${q.seq ? '<br>' + q.seq.replace('<span class="q">؟</span>', '؟') : ''}${q.extra || ''}</div>` +
+        `<div class="yours">إجابتك: ${a.chosen === -1 ? 'لم تجب (انتهى الوقت)' : esc(q.options[a.chosen])}</div>` +
+        `<div class="right">الصحيحة: ${esc(q.options[q.correct])}</div><div>${q.explain}</div></div>`;
+    }).join('') : '<div class="rev-item" style="border-right-color:var(--success)">🎉 لا توجد أخطاء. إجاباتك كلها صحيحة!</div>';
+    window.scrollTo(0, 0);
+  }
+  function resetQuiz() {
+    stopTimer();
+    $('result-box').style.display = 'none'; $('quiz-box').style.display = 'none'; $('setup-box').style.display = 'block';
+    window.scrollTo(0, 0);
+  }
+
+  function ltrify(root) {
+    const re = new RegExp(SYM_RE_SRC, 'g');
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), nodes = [];
+    while (w.nextNode()) nodes.push(w.currentNode);
+    nodes.forEach(n => {
+      if (n.parentNode.closest && n.parentNode.closest('.en,th,td,bdi')) return;
+      const t = n.nodeValue; re.lastIndex = 0; if (!re.test(t)) return; re.lastIndex = 0;
+      const f = document.createDocumentFragment(); let last = 0, m;
+      while ((m = re.exec(t))) {
+        f.appendChild(document.createTextNode(t.slice(last, m.index)));
+        const b = document.createElement('bdi'); b.dir = 'ltr'; b.textContent = m[0]; f.appendChild(b); last = m.index + m[0].length;
+      }
+      f.appendChild(document.createTextNode(t.slice(last))); n.parentNode.replaceChild(f, n);
+    });
+  }
+
+  let infoTab = 'sum';
+  function isInfoOpen() { return $('sheet-overlay').classList.contains('open'); }
+  function renderInfo() {
+    $('sheet-tabs').innerHTML = INFO_TABS.map(t => `<button class="sheet-tab${t.id === infoTab ? ' active' : ''}" onclick="setInfoTab('${t.id}')">${t.title}</button>`).join('');
+    $('sheet-body').innerHTML = INFO_TABS.find(t => t.id === infoTab).html;
+    ltrify($('sheet-body'));
+    $('sheet-body').scrollTop = 0;
+  }
+  function setInfoTab(id) { infoTab = id; renderInfo(); }
+  function openInfo() {
+    renderInfo(); $('sheet-overlay').classList.add('open'); document.body.style.overflow = 'hidden';
+    if (tInterval) { tRemain = Math.max(0, tEnd - Date.now()); stopTimer(); tPaused = true; }
+  }
+  function closeInfo() {
+    $('sheet-overlay').classList.remove('open'); document.body.style.overflow = '';
+    if (tPaused && perQ && !answered && $('quiz-box').style.display === 'block') { tPaused = false; runTimer(); }
+    tPaused = false;
+  }
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && isInfoOpen()) return closeInfo();
+    if (isInfoOpen() || $('quiz-box').style.display !== 'block') return;
+    if (/^[1-4]$/.test(e.key) && !answered) { const i = +e.key - 1; if (i < questions[idx].options.length) choose(i); }
+    else if ((e.key === 'Enter' || e.key === ' ') && answered) { e.preventDefault(); nextQuestion(); }
+  });
+
+  buildCats();
+</script>
+
+
+<script id="admin-scripts">
+    const username = "BLOXMAM";
+    const repo = "app_web";
+    const currentFileName = "congruent_asa_aas.html";
+    let APP_LOGO_ACTIVE = false;
+    let appLogoLiveHtml = null;
+    let currentPageTitle = null;
+    let smSearchPagesData = [];
+
+    function smGoToPage(file) {
+        if (typeof Android !== "undefined" && Android.openLocalPage) {
+            Android.openLocalPage(file);
+        } else {
+            window.location.href = file;
+        }
+    }
+
+    function smNormalizeSearchText(s) {
+        if (!s) return "";
+        return String(s)
+            .replace(/[\u0660-\u0669]/g, function (d) { return String(d.charCodeAt(0) - 0x0660); })
+            .replace(/[\u06F0-\u06F9]/g, function (d) { return String(d.charCodeAt(0) - 0x06F0); })
+            .replace(/[\u064B-\u0652\u0670]/g, "")
+            .replace(/[إأآا]/g, "ا")
+            .replace(/ة/g, "ه")
+            .replace(/ى/g, "ي")
+            .toLowerCase()
+            .replace(/[\s\-_.,\/]+/g, "")
+            .trim();
+    }
+
+    function smToggleSearchPanel() {
+        const overlay = document.getElementById("smSearchOverlay");
+        if (!overlay) return;
+        if (overlay.classList.contains("open")) { smCloseSearchPanel(); return; }
+        overlay.classList.add("open");
+        smPerformSearch("");
+        setTimeout(function () { const inp = document.getElementById("smSearchInput"); if (inp) inp.focus(); }, 50);
+    }
+
+    function smCloseSearchPanel() {
+        const overlay = document.getElementById("smSearchOverlay");
+        if (overlay) overlay.classList.remove("open");
+    }
+
+    function smPerformSearch(query) {
+        const resultsEl = document.getElementById("smSearchResults");
+        if (!resultsEl) return;
+        const nq = smNormalizeSearchText(query);
+        const searchable = (smSearchPagesData || []).filter(function (p) { return p.searchEnabled !== false && p.file !== "searchbyrostrick.html"; });
+        let matches;
+        if (!nq) {
+            matches = searchable.filter(function (p) { return !p.hidden; });
+        } else {
+            matches = searchable.filter(function (p) {
+                const candidates = [p.title, p.file.replace(/\.html$/i, "")].concat(Array.isArray(p.searchNames) ? p.searchNames : []);
+                return candidates.some(function (c) { return smNormalizeSearchText(c).indexOf(nq) !== -1; });
+            });
+        }
+        if (matches.length === 0) {
+            resultsEl.innerHTML = "<li class=\"sm-search-empty\">لا توجد نتائج مطابقة</li>";
+            return;
+        }
+        resultsEl.innerHTML = matches.map(function (p) {
+            const icon = p.icon || "fa-solid fa-file";
+            const title = (p.title || p.file.replace(/\.html$/i, "")).replace(/</g, "&lt;").replace(/>/g, "&gt;");
+            return "<li class=\"sm-search-result-item\" onclick=\"smCloseSearchPanel(); smGoToPage('" + p.file + "');\"><i class=\"" + icon + "\"></i><span>" + title + "</span></li>";
+        }).join("");
+    }
+
+    function escLogoText(s) {
+        return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function applyPageHeaderState() {
+        const headerEl = document.getElementById("pageMainHeader");
+        if (!headerEl) return;
+        if (APP_LOGO_ACTIVE && appLogoLiveHtml) {
+            headerEl.innerHTML = appLogoLiveHtml;
+        } else if (!APP_LOGO_ACTIVE && currentPageTitle) {
+            headerEl.innerText = currentPageTitle;
+        }
+    }
+
+    function applyAppLogoConfig(cfg) {
+        if (cfg && cfg.enabled && cfg.type === "text" && cfg.text) {
+            APP_LOGO_ACTIVE = true;
+            appLogoLiveHtml = escLogoText(cfg.text);
+        } else if (cfg && cfg.enabled && cfg.type === "image" && (cfg.image_uploaded_path || cfg.image_url)) {
+            const src = cfg.image_uploaded_path ? `https://raw.githubusercontent.com/${username}/${repo}/main/${cfg.image_uploaded_path}` : cfg.image_url;
+            APP_LOGO_ACTIVE = true;
+            appLogoLiveHtml = '<img src="' + src + '" alt="Logo" style="max-height:32px; max-width:160px; vertical-align:middle; display:inline-block;">';
+        } else {
+            APP_LOGO_ACTIVE = false;
+            appLogoLiveHtml = null;
+        }
+        applyPageHeaderState();
+    }
+
+    async function fetchAppLogoConfig() {
+        try {
+            if (typeof Android !== "undefined" && Android.readLocalFile) {
+                const localData = Android.readLocalFile("app_logo.json");
+                if (localData && localData.trim() !== "") {
+                    applyAppLogoConfig(JSON.parse(localData));
+                    return;
+                }
+            }
+            const res = await fetch(`app_logo.json?t=${Date.now()}`);
+            if (res.ok) {
+                applyAppLogoConfig(await res.json());
+                return;
+            }
+            throw new Error();
+        } catch(e) {
+            try {
+                const resAlt = await fetch(`https://raw.githubusercontent.com/${username}/${repo}/main/app_logo.json?t=${Date.now()}`);
+                if (resAlt.ok) applyAppLogoConfig(await resAlt.json());
+            } catch(err) { console.log("خطأ في جلب إعدادات لوجو التطبيق"); }
+        }
+    }
+
+    function initUserTheme() {
+        const toggleBtn = document.getElementById("userThemeToggleBtn");
+        const saved = localStorage.getItem("user-theme") || "light";
+        if(saved === "dark") {
+            document.documentElement.setAttribute("data-user-theme", "dark");
+            if(toggleBtn) toggleBtn.innerHTML = '<i class="fa-solid fa-sun"></i>';
+        } else {
+            document.documentElement.removeAttribute("data-user-theme");
+            if(toggleBtn) toggleBtn.innerHTML = '<i class="fa-solid fa-moon"></i>';
+        }
+    }
+
+    function toggleUserTheme() {
+        const toggleBtn = document.getElementById("userThemeToggleBtn");
+        const current = document.documentElement.getAttribute("data-user-theme");
+        if(current === "dark") {
+            document.documentElement.removeAttribute("data-user-theme");
+            localStorage.setItem("user-theme", "light");
+            if(toggleBtn) toggleBtn.innerHTML = '<i class="fa-solid fa-moon"></i>';
+        } else {
+            document.documentElement.setAttribute("data-user-theme", "dark");
+            localStorage.setItem("user-theme", "dark");
+            if(toggleBtn) toggleBtn.innerHTML = '<i class="fa-solid fa-sun"></i>';
+        }
+    }
+
+    function toggleDrawer() {
+        const drawer = document.getElementById("drawer");
+        const overlay = document.getElementById("drawerOverlay");
+        const menuBtn = document.getElementById("menuBtnToggle");
+        
+        drawer.classList.toggle("open");
+        
+        if(drawer.classList.contains("open")) {
+            overlay.style.display = "block";
+            menuBtn.classList.add("active-icon");
+        } else {
+            overlay.style.display = "none";
+            menuBtn.classList.remove("active-icon");
+        }
+    }
+
+    function renderDrawerContent(orderedPages) {
+        const drawerMenu = document.getElementById("drawerDynamicMenu");
+        drawerMenu.innerHTML = "";
+        smSearchPagesData = Array.isArray(orderedPages) ? orderedPages : [];
+        const currentPageData = orderedPages.find(p => p.file === currentFileName);
+        if (currentPageData && currentPageData.title) {
+            currentPageTitle = currentPageData.title;
+            applyPageHeaderState();
+            if(document.getElementById("drawerSideHeader")) document.getElementById("drawerSideHeader").innerText = currentPageData.title;
+            if(document.getElementById("pageContentTitle")) document.getElementById("pageContentTitle").innerText = currentPageData.title;
+            document.title = currentPageData.title;
+        }
+        const bottomNavList = document.getElementById("bottomNavbarList");
+        if (bottomNavList) bottomNavList.innerHTML = "";
+        const goToPage = (file) => {
+            if (typeof Android !== "undefined" && Android.openLocalPage) {
+                Android.openLocalPage(file);
+            } else {
+                window.location.href = file;
+            }
+        };
+        orderedPages.forEach(page => {
+            if (page.hidden) return;
+            const isCurrent = (page.file === currentFileName);
+            const li = document.createElement("li");
+            li.className = "drawer-item";
+            li.innerHTML = "<span>" + page.title + "</span>";
+            li.onclick = () => { if (!isCurrent) goToPage(page.file); };
+            drawerMenu.appendChild(li);
+
+            if (bottomNavList) {
+                const navLi = document.createElement("li");
+                navLi.className = "bottom-navbar-item" + (isCurrent ? " active" : "");
+                const iconName = page.icon || "fa-solid fa-file";
+                navLi.innerHTML = "<i class=\"" + iconName + "\"></i><span>" + page.title + "</span>";
+                navLi.onclick = () => { if (!isCurrent) goToPage(page.file); };
+                bottomNavList.appendChild(navLi);
+            }
+        });
+        if (bottomNavList) {
+            const activeNavItem = bottomNavList.querySelector(".bottom-navbar-item.active");
+            if (activeNavItem) {
+                setTimeout(() => {
+                    activeNavItem.scrollIntoView({ behavior: "auto", inline: "center", block: "nearest" });
+                }, 0);
+            }
+        }
+        smUpdateBottomNavFit();
+    }
+
+    function smUpdateBottomNavFit() {
+        const bottomNavbar = document.getElementById("bottomNavbar");
+        const bottomNavList = document.getElementById("bottomNavbarList");
+        if (!bottomNavbar || !bottomNavList) return;
+        bottomNavList.classList.remove("sm-nav-fit");
+        const fits = bottomNavList.scrollWidth <= bottomNavbar.clientWidth + 1;
+        bottomNavList.classList.toggle("sm-nav-fit", fits);
+    }
+    window.addEventListener("resize", smUpdateBottomNavFit);
+
+    async function loadGlobalVars() {
+        try {
+            const res = await fetch("var.json");
+            if(res.ok) {
+                const data = await res.json();
+                const styleEl = document.createElement("style");
+                let cssStr = ":root {\n";
+                for(let k in data.light) { cssStr += `  ${k}: ${data.light[k]};\n`; }
+                cssStr += "}\n[data-user-theme='dark'] {\n";
+                for(let k in data.dark) { cssStr += `  ${k}: ${data.dark[k]};\n`; }
+                cssStr += "}";
+                styleEl.innerHTML = cssStr;
+                document.head.appendChild(styleEl);
+            }
+        } catch(e) { console.log("خطأ في تطبيق المتغيرات العامة"); }
+    }
+
+    async function initDrawer() {
+        initUserTheme();
+        await loadGlobalVars();
+        const loader = document.getElementById("drawerLoader");
+        let loadedSuccessfully = false;
+        try {
+            if (typeof Android !== "undefined" && Android.readLocalFile) {
+                const localData = Android.readLocalFile("order.json");
+                if (localData && localData.trim() !== "") {
+                    const orderedPages = JSON.parse(localData);
+                    renderDrawerContent(orderedPages);
+                    loadedSuccessfully = true;
+                }
+            }
+            if (!loadedSuccessfully) {
+                const res = await fetch(`order.json`);
+                if (res.ok) {
+                    const orderedPages = await res.json();
+                    renderDrawerContent(orderedPages);
+                    loadedSuccessfully = true;
+                } else { throw new Error(); }
+            }
+        } catch(e) { 
+            if (!loadedSuccessfully) {
+                try {
+                    const resAlt = await fetch(`https://api.github.com/repos/${username}/${repo}/contents/order.json`);
+                    const dataAlt = await resAlt.json();
+                    const decodedContent = decodeURIComponent(escape(atob(dataAlt.content.replace(/\s/g, ""))));
+                    renderDrawerContent(JSON.parse(decodedContent));
+                } catch(err) { console.log("خطأ في جلب الهيدر"); }
+            }
+        } finally {
+            if(loader) loader.style.display = "none";
+        }
+    }
+    initDrawer();
+    fetchAppLogoConfig();
+</script>
+
+</body>
+</html>
+
