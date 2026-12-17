@@ -202,5 +202,9 @@
   "triangle_inequalities.html": {
     "op": "add",
     "timestamp": 1797532348411
+  },
+  "indirect_proof.html": {
+    "op": "add",
+    "timestamp": 1797532811547
   }
 }
