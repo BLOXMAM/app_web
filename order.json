@@ -33,7 +33,7 @@
   },
   {
     "file": "a123test.html",
-    "title": "a123test",
+    "title": "اختبار أ١٢٣",
     "icon": "fa-solid fa-file",
     "hidden": true,
     "searchEnabled": true,
@@ -65,7 +65,7 @@
   },
   {
     "file": "bisectors_triangle.html",
-    "title": "bisectors_triangle",
+    "title": "المنصفات في المثلث",
     "icon": "fa-solid fa-file",
     "hidden": true,
     "searchEnabled": false,
@@ -73,7 +73,7 @@
   },
   {
     "file": "cond.html",
-    "title": "cond",
+    "title": "الشرطية",
     "icon": "fa-solid fa-file",
     "hidden": true,
     "searchEnabled": true,
@@ -89,7 +89,7 @@
   },
   {
     "file": "congruent_asa_aas.html",
-    "title": "congruent_asa_aas",
+    "title": "إثبات تطابق المثلثات ASA وAAS",
     "icon": "fa-solid fa-file",
     "hidden": true,
     "searchEnabled": false,
@@ -113,7 +113,7 @@
   },
   {
     "file": "contact.html",
-    "title": "contact",
+    "title": "اتصل بنا",
     "icon": "fa-solid fa-file",
     "hidden": true,
     "searchEnabled": true,
@@ -121,7 +121,7 @@
   },
   {
     "file": "coordinate_proof_triangles.html",
-    "title": "coordinate_proof_triangles",
+    "title": "البرهان الإحداثي والمثلثات",
     "icon": "fa-solid fa-file",
     "hidden": true,
     "searchEnabled": false,
@@ -169,7 +169,7 @@
   },
   {
     "file": "indirect_proof.html",
-    "title": "indirect_proof",
+    "title": "البرهان غير المباشر",
     "icon": "fa-solid fa-file",
     "hidden": true,
     "searchEnabled": false,
@@ -177,7 +177,7 @@
   },
   {
     "file": "isosceles_equilateral.html",
-    "title": "isosceles_equilateral",
+    "title": "المثلثات المتطابقة الضلعين والمتطابقة الأضلاع",
     "icon": "fa-solid fa-file",
     "hidden": true,
     "searchEnabled": false,
@@ -201,7 +201,7 @@
   },
   {
     "file": "medians_altitudes.html",
-    "title": "medians_altitudes",
+    "title": "القطع المتوسطة والارتفاعات في المثلث",
     "icon": "fa-solid fa-file",
     "hidden": true,
     "searchEnabled": false,
@@ -257,7 +257,7 @@
   },
   {
     "file": "snake3d.html",
-    "title": "snake3d",
+    "title": "لعبة الثعبان ثلاثية الأبعاد",
     "icon": "fa-solid fa-file",
     "hidden": true,
     "searchEnabled": true,
@@ -265,7 +265,7 @@
   },
   {
     "file": "triangle_inequality.html",
-    "title": "triangle_inequality",
+    "title": "متباينة المثلث",
     "icon": "fa-solid fa-file",
     "hidden": true,
     "searchEnabled": false,
@@ -281,7 +281,7 @@
   },
   {
     "file": "two_triangles.html",
-    "title": "two_triangles",
+    "title": "المتباينات في مثلثين",
     "icon": "fa-solid fa-file",
     "hidden": true,
     "searchEnabled": false,
