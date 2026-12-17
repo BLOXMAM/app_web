@@ -190,5 +190,9 @@
   "coordinate_proof_triangles.html": {
     "op": "add",
     "timestamp": 1797529664004
+  },
+  "bisectors_triangle.html": {
+    "op": "add",
+    "timestamp": 1797530570601
   }
 }
