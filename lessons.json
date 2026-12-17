@@ -132,6 +132,11 @@
           "name": "القطع المتوسطة والارتفاعات في المثلث",
           "href": "medians_altitudes.html",
           "type": "link"
+        },
+        {
+          "name": "المتباينات في المثلث",
+          "href": "triangle_inequalities.html",
+          "type": "link"
         }
       ]
     }
