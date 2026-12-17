@@ -68,7 +68,7 @@
     "title": "bisectors_triangle",
     "icon": "fa-solid fa-file",
     "hidden": true,
-    "searchEnabled": true,
+    "searchEnabled": false,
     "searchNames": []
   },
   {
@@ -92,7 +92,7 @@
     "title": "congruent_asa_aas",
     "icon": "fa-solid fa-file",
     "hidden": true,
-    "searchEnabled": true,
+    "searchEnabled": false,
     "searchNames": []
   },
   {
@@ -124,7 +124,7 @@
     "title": "coordinate_proof_triangles",
     "icon": "fa-solid fa-file",
     "hidden": true,
-    "searchEnabled": true,
+    "searchEnabled": false,
     "searchNames": []
   },
   {
@@ -172,7 +172,7 @@
     "title": "indirect_proof",
     "icon": "fa-solid fa-file",
     "hidden": true,
-    "searchEnabled": true,
+    "searchEnabled": false,
     "searchNames": []
   },
   {
@@ -180,7 +180,7 @@
     "title": "isosceles_equilateral",
     "icon": "fa-solid fa-file",
     "hidden": true,
-    "searchEnabled": true,
+    "searchEnabled": false,
     "searchNames": []
   },
   {
@@ -204,7 +204,7 @@
     "title": "medians_altitudes",
     "icon": "fa-solid fa-file",
     "hidden": true,
-    "searchEnabled": true,
+    "searchEnabled": false,
     "searchNames": []
   },
   {
@@ -268,7 +268,7 @@
     "title": "triangle_inequality",
     "icon": "fa-solid fa-file",
     "hidden": true,
-    "searchEnabled": true,
+    "searchEnabled": false,
     "searchNames": []
   },
   {
@@ -284,7 +284,7 @@
     "title": "two_triangles",
     "icon": "fa-solid fa-file",
     "hidden": true,
-    "searchEnabled": true,
+    "searchEnabled": false,
     "searchNames": []
   }
 ]
