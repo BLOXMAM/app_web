@@ -182,5 +182,9 @@
   "congruent_asa_aas.html": {
     "op": "add",
     "timestamp": 1797527849687
+  },
+  "isosceles_equilateral.html": {
+    "op": "add",
+    "timestamp": 1797528959724
   }
 }
