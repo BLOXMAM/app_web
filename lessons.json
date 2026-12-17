@@ -137,6 +137,11 @@
           "name": "المتباينات في المثلث",
           "href": "triangle_inequalities.html",
           "type": "link"
+        },
+        {
+          "name": "البرهان غير المباشر",
+          "href": "indirect_proof.html",
+          "type": "link"
         }
       ]
     }
