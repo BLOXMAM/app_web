@@ -147,6 +147,11 @@
           "name": "متباينة المثلث",
           "href": "triangle_inequality.html",
           "type": "link"
+        },
+        {
+          "name": "المتباينات في مثلثين",
+          "href": "two_triangles.html",
+          "type": "link"
         }
       ]
     }
