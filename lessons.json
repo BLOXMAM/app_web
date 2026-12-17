@@ -127,6 +127,11 @@
           "name": "المنصّفات في المثلث",
           "href": "bisectors_triangle.html",
           "type": "link"
+        },
+        {
+          "name": "القطع المتوسطة والارتفاعات في المثلث",
+          "href": "medians_altitudes.html",
+          "type": "link"
         }
       ]
     }
