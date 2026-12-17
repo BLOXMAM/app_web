@@ -122,7 +122,13 @@
     },
     {
       "title": "العلاقات في مثلث",
-      "lessons": []
+      "lessons": [
+        {
+          "name": "المنصّفات في المثلث",
+          "href": "bisectors_triangle.html",
+          "type": "link"
+        }
+      ]
     }
   ]
 }
