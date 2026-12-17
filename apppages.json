@@ -206,5 +206,9 @@
   "indirect_proof.html": {
     "op": "add",
     "timestamp": 1797532811547
+  },
+  "triangle_inequality.html": {
+    "op": "add",
+    "timestamp": 1797534096815
   }
 }
