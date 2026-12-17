@@ -214,5 +214,13 @@
     "hidden": true,
     "searchEnabled": true,
     "searchNames": []
+  },
+  {
+    "file": "triangle_inequalities.html",
+    "title": "المتباينات في المثلث",
+    "icon": "fa-solid fa-file",
+    "hidden": false,
+    "searchEnabled": true,
+    "searchNames": []
   }
 ]
