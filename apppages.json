@@ -186,5 +186,9 @@
   "isosceles_equilateral.html": {
     "op": "add",
     "timestamp": 1797528959724
+  },
+  "coordinate_proof_triangles.html": {
+    "op": "add",
+    "timestamp": 1797529664004
   }
 }
