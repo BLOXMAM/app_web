@@ -8,6 +8,14 @@
     "searchNames": []
   },
   {
+    "file": "triangle_inequalities.html",
+    "title": "المتباينات في المثلث",
+    "icon": "fa-solid fa-file",
+    "hidden": false,
+    "searchEnabled": true,
+    "searchNames": []
+  },
+  {
     "file": "Admingames.html",
     "title": "-الإدارة2-",
     "icon": "fa-solid fa-wrench",
@@ -56,6 +64,14 @@
     "searchNames": []
   },
   {
+    "file": "bisectors_triangle.html",
+    "title": "bisectors_triangle",
+    "icon": "fa-solid fa-file",
+    "hidden": true,
+    "searchEnabled": true,
+    "searchNames": []
+  },
+  {
     "file": "cond.html",
     "title": "cond",
     "icon": "fa-solid fa-file",
@@ -66,6 +82,14 @@
   {
     "file": "conditional.html",
     "title": "العبارات الشرطية",
+    "icon": "fa-solid fa-file",
+    "hidden": true,
+    "searchEnabled": true,
+    "searchNames": []
+  },
+  {
+    "file": "congruent_asa_aas.html",
+    "title": "congruent_asa_aas",
     "icon": "fa-solid fa-file",
     "hidden": true,
     "searchEnabled": true,
@@ -90,6 +114,14 @@
   {
     "file": "contact.html",
     "title": "contact",
+    "icon": "fa-solid fa-file",
+    "hidden": true,
+    "searchEnabled": true,
+    "searchNames": []
+  },
+  {
+    "file": "coordinate_proof_triangles.html",
+    "title": "coordinate_proof_triangles",
     "icon": "fa-solid fa-file",
     "hidden": true,
     "searchEnabled": true,
@@ -136,6 +168,22 @@
     "searchNames": []
   },
   {
+    "file": "indirect_proof.html",
+    "title": "indirect_proof",
+    "icon": "fa-solid fa-file",
+    "hidden": true,
+    "searchEnabled": true,
+    "searchNames": []
+  },
+  {
+    "file": "isosceles_equilateral.html",
+    "title": "isosceles_equilateral",
+    "icon": "fa-solid fa-file",
+    "hidden": true,
+    "searchEnabled": true,
+    "searchNames": []
+  },
+  {
     "file": "lines_transversal.html",
     "title": "المستقيمان والقاطع",
     "icon": "fa-solid fa-file",
@@ -146,6 +194,14 @@
   {
     "file": "logic.html",
     "title": "المنطق",
+    "icon": "fa-solid fa-file",
+    "hidden": true,
+    "searchEnabled": true,
+    "searchNames": []
+  },
+  {
+    "file": "medians_altitudes.html",
+    "title": "medians_altitudes",
     "icon": "fa-solid fa-file",
     "hidden": true,
     "searchEnabled": true,
@@ -208,6 +264,14 @@
     "searchNames": []
   },
   {
+    "file": "triangle_inequality.html",
+    "title": "triangle_inequality",
+    "icon": "fa-solid fa-file",
+    "hidden": true,
+    "searchEnabled": true,
+    "searchNames": []
+  },
+  {
     "file": "triangles_classify.html",
     "title": "تصنيف المثلثات",
     "icon": "fa-solid fa-file",
@@ -216,10 +280,10 @@
     "searchNames": []
   },
   {
-    "file": "triangle_inequalities.html",
-    "title": "المتباينات في المثلث",
+    "file": "two_triangles.html",
+    "title": "two_triangles",
     "icon": "fa-solid fa-file",
-    "hidden": false,
+    "hidden": true,
     "searchEnabled": true,
     "searchNames": []
   }
