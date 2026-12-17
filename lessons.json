@@ -107,6 +107,11 @@
           "name": "إثبات تطابق المثلثات ASA وAAS",
           "href": "congruent_asa_aas.html",
           "type": "link"
+        },
+        {
+          "name": "المثلثات المتطابقة الضلعين والمثلثات المتطابقة الأضلاع",
+          "href": "isosceles_equilateral.html",
+          "type": "link"
         }
       ]
     }
